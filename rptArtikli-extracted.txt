@@ -1,0 +1,123 @@
+32	ALGICID 5 L	25.00
+55	Ankeri za Stepenice INOX Kripsol	35.00
+99	Cep D32 mm PVC	1.20
+100	Cep D50 mm PVC	2.30
+101	Cep D63 mm PVC	2.80
+102	Cep D75 mm PVC	5.00
+23	Cetka za Bazen Fleksibilna	28.00
+24	Cetka za bazen L 346mm	55.00
+22	Crijevo za Usisivac od 12M Tamar	68.00
+118	Crijevo za Usisivac od 8M Tamar	50.00
+35	Dozir Pumpa za PH Kripsol	550.00
+36	Dozir Pumpa za RX Kripsol	570.00
+56	Elektricni Grejac od 18 KW	550.00
+37	Elektroliza soli Kripsol 22 g/h	1,500.00
+115	Filter CALIFORNIA D 500	340.00
+116	Filter CALIFORNIA D 600	380.00
+15	Filter Kripsol GLV 500	530.00
+16	Filter Kripsol GLV 600	660.00
+17	Filter Kripsol S1-800 SIDE	1,080.00
+33	FLOKULANT 5 L	25.00
+26	HLOR TABLETE 5 AKCIJA U 1 5 K	50.00
+31	HLOR TECNI 25 L	55.00
+94	Holender D50 mm PVC	5.50
+95	Holender D63 mm PVC	7.30
+96	Holender+ Navoj D50-1 1/2	8.00
+97	Holender+ Navoj D63-2	8.80
+64	KLINER 1L	16.00
+43	KNG Kripsol Pumpa 150 M (29,1)	560.00
+69	Koljeno D32 mm PVC	1.60
+70	Koljeno D50 mm PVC	2.50
+71	Koljeno D63 mm PVC	3.70
+73	Koljeno D63 sa Redukcijom na D50	5.20
+72	Koljeno D75 mm PVC	6.50
+65	Kugl Ventil D32 mm P.E.	16.00
+66	Kugl Ventil D50 mm P.E.	25.00
+67	Kugl Ventil D63 mm P.E.	33.00
+68	Kugl Ventil D75 mm P.E.	130.00
+119	KVARCNI PIJESAK	0.90
+62	LIJEPAK 1L	28.00
+63	LIJEPAK 1L GRIFFON UNI-100XT	45.00
+117	LIJEPAK 500ML GRIFFON WDF-05	40.00
+5	Mini Reflektor Led od 7W	70.00
+6	Mini Reflektor Led RGB od 4W	110.00
+20	Mrezica Duboka Tamar	25.00
+21	Mrezica Plitka Tamar	25.00
+112	Nepovratni Ventil D50 mm	30.00
+113	Nepovratni Ventil D63 mm	38.00
+114	Nepovratni Ventil sa Klapnom Providn	90.00
+93	Nipl Adapter 40-50-1 1/4 za pumpe N	3.00
+92	Nipl Adapter 50-63 1 1/2 za skimere	3.30
+91	Nipl Adapter sa spoljasnim navojom 50	2.80
+104	Nosac Cijevi D50 mm	2.40
+105	Nosac Cijevi D63 mm	3.00
+106	Nosac Cijevi D75 mm	4.50
+28	PH - GRANULE 6 KG	35.00
+29	PH - TECNI 20 L	46.00
+30	PH - TECNI 25KG (40%)	58.00
+60	Podna Mlaznica (Velika) D50	22.00
+61	Podna Mlaznica (Velika) D63	23.00
+59	Podna mlaznica D 63	15.00
+38	Potopna Pumpa DAB Verty 400M	229.00
+98	Prikljucak za crijevo sa navojom 38-1 1	2.70
+122	Pump Kripsol KSE 150M	610.00
+120	Pumpa blueocean (12, 1)	360.00
+121	Pumpa Hayward CP 0,75 Red (16, 2)	310.00
+9	Pumpa HAYWARD SP3008 (21,0)	440.00
+10	Pumpa HAYWARD SP3011 (26,6)	480.00
+11	Pumpa HAYWARD SP3016 (30,0)	530.00
+52	Pumpa Kripsol KAP 300 (48,0)	1,550.00
+51	Pumpa Kripsol KRP 250 (39,0)	1,050.00
+48	Pumpa Kripsol KSE 100 M (21,6)	550.00
+49	Pumpa Kripsol KSE 200M (32, 5)	680.00
+50	Pumpa Kripsol KSE 300 M (34, 00)	800.00
+47	Pumpa Kripsol KSE 50 M (16,6)	470.00
+42	Pumpa Kripsol NK 51M (13,0)	360.00
+46	Pumpa Kripsol OK 100 (21, 6)	460.00
+44	Pumpa Kripsol OK 33 (13,00)	370.00
+45	Pumpa Kripsol OK 75 (16,8)	420.00
+78	PVC Cevi sa mufom D32 mm	11.50
+79	PVC Cevi sa mufom D50 mm	16.50
+80	PVC Cevi sa mufom D63 mm	24.00
+89	Redukcija D50 - 32mm PVC	1.60
+88	Redukcija D63 - 50mm PVC	1.70
+87	Redukcija D75 - 63mm PVC	2.70
+1	Reflektor Led bijeli od 24W	90.00
+3	Reflektor Led RGB od 20W (2 zice)	150.00
+4	Reflektor Led RGB od 36W	230.00
+2	Reflektori Led Bijeli od 35W	155.00
+108	Resetka za preliv od 19.5cm	18.00
+109	Resetka za preliv od 25 cm	19.00
+18	Robot Kripsol Atlantis EVO	940.00
+41	Skimer Mala Usta (+10 cm)	120.00
+39	Skimer Velika Usta	110.00
+40	Skimer Veliki (Slim)	185.00
+13	Slap Midi Cobra 55x50 ER K	949.00
+14	Slap Mini 47x35 ER K	630.00
+90	Slivnik Kripsol	27.00
+27	SOK HLOR (CHOQUE) 5 KG	48.00
+12	Solarni Tus 20L	280.00
+81	Spojnica D32 mm PVC	1.50
+85	Spojnica D50 mm (Duga za flex crijev	2.60
+82	Spojnica D50 mm PVC	2.00
+86	Spojnica D63 mm (Duga za flex crijev	3.80
+83	Spojnica D63 mm PVC	3.00
+84	Spojnica D75 mm PVC	5.70
+54	Stepenice Mixta sa 4 gazista INOX	310.00
+53	Stepenice Muro sa 4 gazista INOX	295.00
+107	Stolica za pumpe	20.00
+74	T Komad D32 mm PVC	2.00
+75	T Komad D50 mm PVC	3.30
+76	T Komad D63 mm PVC	4.70
+77	T Komad D75 mm PVC	9.00
+19	Teleskop Tamar	49.00
+103	Termometar	9.50
+25	Tester Na Kapi Tamar	18.00
+8	Toplotna Pumpa HAYWARD HP3131	2,849.00
+7	Trafo od 300W ER K	75.00
+110	Ugao za resetke od 20cm (90)	18.00
+111	Ugao za resetke od 25 cm (90)	19.00
+34	UV - Lampa	640.00
+57	Zidna Mlaznica D 50	13.00
+58	Zidna Mlaznica D 63	15.00
+122	Ukupno:	15.00
