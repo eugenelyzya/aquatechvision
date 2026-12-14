@@ -1,15 +1,48 @@
 (() => {
-  const sections = document.querySelectorAll('[data-reveal-section]');
-  if (!('IntersectionObserver' in window)) {
-    sections.forEach((section) => section.classList.add('is-visible'));
-    return;
-  }
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (!entry.isIntersecting) return;
-      entry.target.classList.add('is-visible');
-      observer.unobserve(entry.target);
+  function removePoolCheck() {
+    document.querySelectorAll('[data-framer-name="Pool Check"]').forEach((node) => {
+      const section = node.closest("section");
+      if (section) section.remove();
     });
-  }, { threshold: 0.2, rootMargin: '0px 0px -8% 0px' });
-  sections.forEach((section) => observer.observe(section));
+  }
+
+  removePoolCheck();
+  new MutationObserver(removePoolCheck).observe(document.documentElement, { childList: true, subtree: true });
+
+  const header = document.createElement("header");
+  header.className = "site-header";
+  header.innerHTML = '<a class="site-header__logo" href="#top" aria-label="AquatechVision home"><img src="assets/aquatechvision-logo.png" alt="AquatechVision"></a><nav class="site-header__nav" aria-label="Primary navigation"><a href="#top">Home</a><a href="#about">About Us</a><a href="#services">Services</a><a href="#contact">Contact</a></nav><a class="site-header__cta" href="#contact">Contact us</a><button class="site-header__menu" type="button" aria-expanded="false" aria-label="Open menu"><span></span><span></span></button>';
+  document.body.prepend(header);
+  document.body.id = "top";
+
+  const nav = header.querySelector(".site-header__nav");
+  const menu = header.querySelector(".site-header__menu");
+  const headerOffset = () => header.getBoundingClientRect().height + 20;
+  const updateHeader = () => header.classList.toggle("is-scrolled", window.scrollY > 24);
+  updateHeader();
+  window.addEventListener("scroll", updateHeader, { passive: true });
+
+  menu.addEventListener("click", () => {
+    const open = nav.classList.toggle("is-open");
+    menu.setAttribute("aria-expanded", String(open));
+  });
+  header.querySelectorAll('a[href^="#"]').forEach((link) => link.addEventListener("click", (event) => {
+    const target = document.querySelector(link.getAttribute("href"));
+    if (!target) return;
+    event.preventDefault();
+    window.scrollTo({ top: Math.max(0, target.getBoundingClientRect().top + window.scrollY - headerOffset()), behavior: "smooth" });
+    nav.classList.remove("is-open");
+    menu.setAttribute("aria-expanded", "false");
+  }));
+
+  document.querySelectorAll("footer").forEach((footer) => footer.id = "contact");
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  for (let node; (node = walker.nextNode()); ) {
+    if (!/AquatechVision/i.test(node.nodeValue)) continue;
+    for (let el = node.parentElement; el && el !== document.body; el = el.parentElement) {
+      const size = el.style.getPropertyValue("--framer-font-size");
+      const match = size.match(/([\d.]+)px/);
+      if (match && /AquatechVision/.test(el.textContent)) el.style.setProperty("--framer-font-size", `${Number(match[1]) / 2}px`);
+    }
+  }
 })();
