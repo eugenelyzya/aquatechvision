@@ -95,6 +95,34 @@ header[data-av-name="Hero"] [data-av-name="Content"] { position: relative; z-ind
 header[data-av-name="Hero"] [data-av-name="Title"] h1{white-space:nowrap!important;font-size:clamp(22px,4.8vw,78px)!important;letter-spacing:-.055em!important}
 header[data-av-name="Hero"] [data-av-name="Title"]{display:flex!important;flex-direction:column!important;justify-content:flex-end!important;min-height:clamp(118px,12vw,166px)!important}@media(max-width:809px){header[data-av-name="Hero"] [data-av-name="Title"]{min-height:82px!important}}
 
+/* Keep the imported hero's desktop layout from widening the mobile document. */
+@media (max-width: 760px) {
+  header[data-av-name="Hero"] [data-av-name="Content"],
+  header[data-av-name="Hero"] [data-av-name="Title"],
+  header[data-av-name="Hero"] [data-av-name="Intro Row"] {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+  }
+  header[data-av-name="Hero"] [data-av-name="Content"] { padding-inline: 20px !important; }
+  header[data-av-name="Hero"] [data-av-name="Title"] h1 {
+    max-width: 100% !important;
+    font-size: clamp(20px, 6vw, 26px) !important;
+    line-height: 1.08 !important;
+  }
+  header[data-av-name="Hero"] [data-av-name="Intro Row"] { display: block !important; margin-top: 22px !important; }
+  .hero-left-company-copy {
+    right: 20px !important;
+    left: 20px !important;
+    width: auto !important;
+    max-width: calc(100% - 40px) !important;
+    overflow-wrap: anywhere;
+    text-wrap: pretty;
+  }
+  .hero-store-button { width: min(260px, calc(100% - 40px)); min-width: 0; }
+}
+
 [data-av-name="How It Works"] [data-av-name="Steps"]>[data-av-name="Step 1"],[data-av-name="How It Works"] [data-av-name="Steps"]>[data-av-name="Step 2"]{height:auto!important;min-height:0!important;justify-content:center!important}
 
 [data-av-name="FAQ List"]{display:block!important}.av-faq-item{border-bottom:1px solid rgba(81,81,81,.18);background:transparent;transition:background-color .28s ease}.av-faq-item.is-open{background:#fff}.av-faq-question{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:78px;padding:21px 24px;border:0;color:#171717;background:transparent;cursor:pointer;font:400 23px/1.25 Inter,Arial,sans-serif;text-align:left}.av-faq-icon{flex:0 0 auto;margin-left:20px;font:300 38px/1 Inter,Arial,sans-serif;transition:transform .48s cubic-bezier(.22,.61,.36,1)}.av-faq-question[aria-expanded="true"] .av-faq-icon{transform:rotate(45deg)}.av-faq-panel{height:0;overflow:hidden;transition:height .48s cubic-bezier(.22,.61,.36,1)}.av-faq-answer{padding:0 24px 25px;color:var(--token-lniyTS0rR,#515151);font:400 18px/1.55 Inter,Arial,sans-serif}.av-faq-answer p{margin:0}@media(max-width:809px){.av-faq-question{min-height:68px;padding:18px 0;font-size:19px}.av-faq-answer{padding:0 0 22px;font-size:16px}.av-faq-icon{font-size:31px}}

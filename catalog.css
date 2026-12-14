@@ -760,8 +760,9 @@ button { color: inherit; }
   .catalog-consult-product small { right: 18px; bottom: 18px; }
   .product-breadcrumb { margin-top: 28px; }
   .product-detail { width: calc(100% + 24px); margin-left: -12px; gap: 8px; }
-  .product-media-panel, .product-info-panel { padding: 16px; border-inline: 0; border-radius: 0; }
-  .product-media-stage { min-height: 380px; }
+  .product-media-panel, .product-info-panel { min-width: 0; padding: 16px; border-inline: 0; border-radius: 0; }
+  .product-media-stage { min-width: 0; min-height: 380px; overflow: hidden; }
+  .product-media-stage img { width: min(100%, 330px); max-width: 100%; max-height: 330px; }
   .product-info-panel { min-height: 590px; padding: 40px 24px; }
   .product-info-panel h1 { font-size: 44px; }
   .product-benefits { grid-template-columns: 1fr; }
