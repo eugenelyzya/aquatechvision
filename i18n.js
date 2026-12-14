@@ -5,7 +5,7 @@ const TRANSLATIONS = {
     "navStore": "Store",
     "navServices": "Our services",
     "requestService": "Request Service",
-    "welcome": "Welcome to <span>POOL LIFE.</span>",
+    "welcome": "Welcome to <span>Aquatech Vision.</span>",
     "mission": "Our mission is to make your pool a source of enjoyment for you, your family, and your friends.",
     "experienceText": "More than 20 years of experience in equipment installation, pool maintenance, and building pools from scratch.",
     "aboutService1": "Pool maintenance",
@@ -57,7 +57,7 @@ const TRANSLATIONS = {
     "contacts": "Contacts",
     "callNow": "Call Now:",
     "storeLabel": "Store:",
-    "storeHeroEyebrow": "Pool Life Store.",
+    "storeHeroEyebrow": "Aquatech Vision Store.",
     "storeHeroTitle": "High-class equipment, certified chemicals and accessories.",
     "productsIn": "{count} products in {category}",
     "productNotFound": "Product not found.",
@@ -98,7 +98,7 @@ const TRANSLATIONS = {
     "proofReliable": "Reliable service",
     "proofEquipment": "Certified equipment",
     "scrollLabel": "Scroll to explore",
-    "aboutEyebrow": "The Pool Life standard",
+    "aboutEyebrow": "The Aquatech Vision standard",
     "aboutTitle": "A private pool should feel like a <em>pleasure</em>, not a project.",
     "discoverApproach": "Discover our approach",
     "servicesHeading": "Focus on details",
@@ -114,7 +114,7 @@ const TRANSLATIONS = {
     "editorialTitle": "High quality and punctuality<br><em>are our priority.</em>",
     "qualityEquipment": "Proven equipment",
     "qualityEquipmentText": "Trusted pumps, filters and chemicals selected for the job.",
-    "storeEyebrow": "Pool Life store",
+    "storeEyebrow": "Aquatech Vision store",
     "storePreviewTitle": "Equipment we trust ourselves.",
     "viewCatalog": "View full catalog",
     "bestChoice": "Expert choice",
@@ -139,7 +139,7 @@ const TRANSLATIONS = {
     "searchResultsIn": "{count} results in {category}",
     "noResultsTitle": "Nothing found",
     "noResultsText": "Try another product name or category.",
-    "productDefaultDescription": "Professional pool equipment selected by Pool Life specialists for reliable, long-term operation.",
+    "productDefaultDescription": "Professional pool equipment selected by Aquatech Vision specialists for reliable, long-term operation.",
     "orderHelp": "Need help checking compatibility or availability? Speak directly with our specialist.",
     "askExpert": "Ask an expert",
     "expertSelection": "Expert selection",
@@ -167,7 +167,7 @@ const TRANSLATIONS = {
     "navStore": "Магазин",
     "navServices": "Наши услуги",
     "requestService": "Заказать услугу",
-    "welcome": "Добро пожаловать в <span>POOL LIFE.</span>",
+    "welcome": "Добро пожаловать в <span>Aquatech Vision.</span>",
     "mission": "Наша миссия — сделать ваш бассейн источником удовольствия для вас, вашей семьи и ваших друзей.",
     "experienceText": "Более 20 лет опыта в установке оборудования, обслуживании и строительстве бассейнов с нуля.",
     "aboutService1": "Обслуживание бассейна",
@@ -219,7 +219,7 @@ const TRANSLATIONS = {
     "contacts": "Контакты",
     "callNow": "Телефон:",
     "storeLabel": "Магазин:",
-    "storeHeroEyebrow": "Магазин Pool Life.",
+    "storeHeroEyebrow": "Магазин Aquatech Vision.",
     "storeHeroTitle": "Высококлассное оборудование, сертифицированная химия и аксессуары.",
     "productsIn": "{count} товаров в категории {category}",
     "productNotFound": "Товар не найден.",
@@ -260,7 +260,7 @@ const TRANSLATIONS = {
     "proofReliable": "Надёжный сервис",
     "proofEquipment": "Сертифицированное оборудование",
     "scrollLabel": "Листайте дальше",
-    "aboutEyebrow": "Стандарт Pool Life",
+    "aboutEyebrow": "Стандарт Aquatech Vision",
     "aboutTitle": "Частный бассейн должен приносить <em>удовольствие</em>, а не хлопоты.",
     "discoverApproach": "Узнать о нашем подходе",
     "servicesHeading": "Фокус на деталях",
@@ -276,7 +276,7 @@ const TRANSLATIONS = {
     "editorialTitle": "Высокое качество и своевременность<br><em>наш приоритет.</em>",
     "qualityEquipment": "Проверенное оборудование",
     "qualityEquipmentText": "Насосы, фильтры и химия, которым мы доверяем сами.",
-    "storeEyebrow": "Магазин Pool Life",
+    "storeEyebrow": "Магазин Aquatech Vision",
     "storePreviewTitle": "Оборудование, которому доверяют специалисты.",
     "viewCatalog": "Весь каталог",
     "bestChoice": "Выбор эксперта",
@@ -301,7 +301,7 @@ const TRANSLATIONS = {
     "searchResultsIn": "{count} результатов в категории {category}",
     "noResultsTitle": "Ничего не найдено",
     "noResultsText": "Попробуйте другое название или категорию.",
-    "productDefaultDescription": "Профессиональное оборудование, отобранное специалистами Pool Life для надёжной и долговечной работы.",
+    "productDefaultDescription": "Профессиональное оборудование, отобранное специалистами Aquatech Vision для надёжной и долговечной работы.",
     "orderHelp": "Нужно проверить совместимость или наличие? Свяжитесь напрямую с нашим специалистом.",
     "askExpert": "Спросить эксперта",
     "expertSelection": "Выбор экспертов",
@@ -329,7 +329,7 @@ const TRANSLATIONS = {
     "navStore": "Prodavnica",
     "navServices": "Naše usluge",
     "requestService": "Zakaži uslugu",
-    "welcome": "Dobrodošli u <span>POOL LIFE.</span>",
+    "welcome": "Dobrodošli u <span>Aquatech Vision.</span>",
     "mission": "Naša misija je da vaš bazen bude izvor uživanja za vas, vašu porodicu i vaše prijatelje.",
     "experienceText": "Više od 20 godina iskustva u ugradnji opreme, održavanju i izgradnji bazena od nule.",
     "aboutService1": "Održavanje bazena",
@@ -381,7 +381,7 @@ const TRANSLATIONS = {
     "contacts": "Kontakti",
     "callNow": "Telefon:",
     "storeLabel": "Prodavnica:",
-    "storeHeroEyebrow": "Pool Life prodavnica.",
+    "storeHeroEyebrow": "Aquatech Vision prodavnica.",
     "storeHeroTitle": "Vrhunska oprema, sertifikovana hemija i dodaci.",
     "productsIn": "{count} proizvoda u kategoriji {category}",
     "productNotFound": "Proizvod nije pronađen.",
@@ -422,7 +422,7 @@ const TRANSLATIONS = {
     "proofReliable": "Pouzdana usluga",
     "proofEquipment": "Sertifikovana oprema",
     "scrollLabel": "Istražite dalje",
-    "aboutEyebrow": "Pool Life standard",
+    "aboutEyebrow": "Aquatech Vision standard",
     "aboutTitle": "Privatni bazen treba da bude <em>uživanje</em>, a ne obaveza.",
     "discoverApproach": "Otkrijte naš pristup",
     "servicesHeading": "Fokus na detaljima",
@@ -438,7 +438,7 @@ const TRANSLATIONS = {
     "editorialTitle": "Visok kvalitet i poštovanje rokova<br><em>naš su prioritet.</em>",
     "qualityEquipment": "Provjerena oprema",
     "qualityEquipmentText": "Pumpe, filteri i hemija kojima i sami vjerujemo.",
-    "storeEyebrow": "Pool Life prodavnica",
+    "storeEyebrow": "Aquatech Vision prodavnica",
     "storePreviewTitle": "Oprema kojoj vjeruju stručnjaci.",
     "viewCatalog": "Cijeli katalog",
     "bestChoice": "Izbor stručnjaka",
@@ -463,7 +463,7 @@ const TRANSLATIONS = {
     "searchResultsIn": "{count} rezultata u kategoriji {category}",
     "noResultsTitle": "Nema rezultata",
     "noResultsText": "Probajte drugi naziv proizvoda ili kategoriju.",
-    "productDefaultDescription": "Profesionalna bazenska oprema koju su Pool Life stručnjaci odabrali za pouzdan i dugotrajan rad.",
+    "productDefaultDescription": "Profesionalna bazenska oprema koju su Aquatech Vision stručnjaci odabrali za pouzdan i dugotrajan rad.",
     "orderHelp": "Treba provjeriti kompatibilnost ili dostupnost? Razgovarajte direktno sa našim stručnjakom.",
     "askExpert": "Pitajte stručnjaka",
     "expertSelection": "Izbor stručnjaka",
@@ -487,8 +487,168 @@ const TRANSLATIONS = {
   }
 };
 
-const LANGUAGE_KEY = "poolLifeLanguage";
-const DEFAULT_LANGUAGE = "en";
+Object.assign(TRANSLATIONS.en, {
+  navHome: "Home", navStoreShort: "Store", navAbout: "About Us", navServicesShort: "Services", navContact: "Contact", quickLinks: "Quick Links",
+  heroWelcome: "Welcome to Aquatech Vision", heroCategories: "EQUIPMENT · MAINTENANCE · BUILDING", heroStore: "STORE", scrollExplore: "Scroll to explore",
+  servicesLabel: "/ SERVICES /", servicesNewTitle: "Complete Pool Care, All in One Place", equipmentSales: "Equipment Sales", equipmentInstallation: "Equipment Installation", poolMaintenance: "Pool Maintenance", poolDesign: "Pool Design & Construction",
+  constructionLabel: "/ HOW IT WORKS /", constructionTitle: "You can arrange the construction of a pool in several ways:", beforeAfterLabel: "/ BEFORE & AFTER /", beforeAfterTitle: "A Little Professional Care Can Make a Big Difference",
+  faqLabel: "/ POOL CARE FAQS /", faqTitle: "Everything You Need to Know", reviewsLabel: "/ CLIENT REVIEWS /", reviewsTitle: "What Our Clients Say", articlesLabel: "/ LATEST ARTICLES /", articlesTitle: "Tips for a Cleaner, Healthier Pool", getStarted: "/ GET STARTED /", quoteTitle: "Get Your Free Quote in 24 Hours", quoteButton: "GET A FREE QUOTE"
+});
+Object.assign(TRANSLATIONS.me, {
+  navHome: "Početna", navStoreShort: "Prodavnica", navAbout: "O nama", navServicesShort: "Usluge", navContact: "Kontakt", quickLinks: "Brzi linkovi",
+  heroWelcome: "Dobro došli u Aquatech Vision", heroCategories: "OPREMA · ODRŽAVANJE · IZGRADNJA", heroStore: "PRODAVNICA", scrollExplore: "Istražite dalje",
+  servicesLabel: "/ USLUGE /", servicesNewTitle: "Kompletna briga o bazenu na jednom mjestu", equipmentSales: "Prodaja opreme", equipmentInstallation: "Ugradnja opreme", poolMaintenance: "Održavanje bazena", poolDesign: "Projektovanje i izgradnja",
+  constructionLabel: "/ KAKO RADIMO /", constructionTitle: "Izgradnju bazena možete dogovoriti na više načina:", beforeAfterLabel: "/ PRIJE I POSLIJE /", beforeAfterTitle: "Malo profesionalne brige može napraviti veliku razliku",
+  faqLabel: "/ ČESTA PITANJA /", faqTitle: "Sve što treba da znate", reviewsLabel: "/ UTISCI KLIJENATA /", reviewsTitle: "Šta naši klijenti kažu", articlesLabel: "/ NAJNOVIJI ČLANCI /", articlesTitle: "Savjeti za čistiji i zdraviji bazen", getStarted: "/ POČNIMO /", quoteTitle: "Dobijte besplatnu ponudu u roku od 24 sata", quoteButton: "ZATRAŽITE PONUDU"
+});
+
+const AQUA_COPY = {
+  "Welcome to Aquatech Vision": { me: "Dobro došli u Aquatech Vision", en: "Welcome to Aquatech Vision" },
+  "EQUIPMENT · MAINTENANCE · BUILDING": { me: "OPREMA · ODRŽAVANJE · IZGRADNJA", en: "EQUIPMENT · MAINTENANCE · BUILDING" },
+  "STORE": { me: "PRODAVNICA", en: "STORE" },
+  "VIEW FULL CATALOG": { me: "POGLEDAJTE CIJELI KATALOG", en: "VIEW FULL CATALOG" },
+  "/ SERVICES /": { me: "/ USLUGE /", en: "/ SERVICES /" },
+  "Complete Pool Care, All in One Place": { me: "Kompletna briga o bazenu na jednom mjestu", en: "Complete Pool Care, All in One Place" },
+  "Equipment Sales": { me: "Prodaja opreme", en: "Equipment Sales" },
+  "Equipment Installation": { me: "Ugradnja opreme", en: "Equipment Installation" },
+  "Pool Maintenance": { me: "Održavanje bazena", en: "Pool Maintenance" },
+  "Pool Design & Construction": { me: "Projektovanje i izgradnja", en: "Pool Design & Construction" },
+  "/ HOW IT WORKS /": { me: "/ KAKO RADIMO /", en: "/ HOW IT WORKS /" },
+  "/ BEFORE & AFTER /": { me: "/ PRIJE I POSLIJE /", en: "/ BEFORE & AFTER /" },
+  "A Little Professional Care Can Make a Big Difference": { me: "Malo profesionalne brige može napraviti veliku razliku", en: "A Little Professional Care Can Make a Big Difference" },
+  "Before": { me: "Prije", en: "Before" }, "After": { me: "Poslije", en: "After" },
+  "/ POOL CARE FAQS /": { me: "/ ČESTA PITANJA /", en: "/ POOL CARE FAQS /" },
+  "Everything You Need to Know": { me: "Sve što treba da znate", en: "Everything You Need to Know" },
+  "/ CLIENT REVIEWS /": { me: "/ UTISCI KLIJENATA /", en: "/ CLIENT REVIEWS /" },
+  "What Our Clients Say": { me: "Šta naši klijenti kažu", en: "What Our Clients Say" },
+  "/ LATEST ARTICLES /": { me: "/ NAJNOVIJI ČLANCI /", en: "/ LATEST ARTICLES /" },
+  "Tips for a Cleaner, Healthier Pool": { me: "Savjeti za čistiji i zdraviji bazen", en: "Tips for a Cleaner, Healthier Pool" },
+  "How Often Should You Clean Your Pool?": { me: "Koliko često treba čistiti bazen?", en: "How Often Should You Clean Your Pool?" },
+  "A Beginner’s Guide to Pool Water Chemistry": { me: "Vodič za početnike: hemija vode u bazenu", en: "A Beginner’s Guide to Pool Water Chemistry" },
+  "Your Spring Pool Opening Checklist": { me: "Kontrolna lista za proljećno otvaranje bazena", en: "Your Spring Pool Opening Checklist" },
+  "/ GET STARTED /": { me: "/ POČNIMO /", en: "/ GET STARTED /" },
+  "Ready for a Cleaner, Healthier Pool?": { me: "Spremni za čistiji i zdraviji bazen?", en: "Ready for a Cleaner, Healthier Pool?" },
+  "Get Your Free Quote in 24 Hours": { me: "Dobijte besplatnu ponudu u roku od 24 sata", en: "Get Your Free Quote in 24 Hours" },
+  "GET A FREE QUOTE": { me: "ZATRAŽITE PONUDU", en: "GET A FREE QUOTE" },
+  "Firma AQUATECH VISION DOO Iz Ulcinja se uspešno bavi prodajom bazenske opreme renomiranah svetskih proizvođača. Osluškujući potrebe tržišta, započeli smo jedan projekat koji se pokazao veoma uspešnim. Svojim klijentima nudimo usluge planiranja, projektovanja, ugradnje opreme i održavanje vode u bazenima hemijskim sredstvima najpoznatijih svetskih brendova, iz Španije.": { me: "Firma AQUATECH VISION DOO iz Ulcinja uspješno se bavi prodajom bazenske opreme renomiranih svjetskih proizvođača. Osluškujući potrebe tržišta, pokrenuli smo projekat koji se pokazao veoma uspješnim. Klijentima nudimo planiranje, projektovanje, ugradnju opreme i održavanje vode u bazenima hemijskim sredstvima najpoznatijih svjetskih brendova iz Španije.", en: "AQUATECH VISION DOO from Ulcinj successfully supplies pool equipment from renowned international manufacturers. By listening to market needs, we started a project that has proven highly successful. We offer our clients planning, design, equipment installation and pool-water maintenance using chemical products from leading Spanish brands." },
+  "Consultation and selection of the right equipment for your pool.": { me: "Savjetovanje i izbor odgovarajuće opreme za vaš bazen.", en: "Consultation and selection of the right equipment for your pool." },
+  "Equipment diagnostics and installation.": { me: "Dijagnostika i ugradnja opreme.", en: "Equipment diagnostics and installation." },
+  "Systematic care for your pool using high-quality chemicals.": { me: "Sistematska njega vašeg bazena uz visokokvalitetnu hemiju.", en: "Systematic care for your pool using high-quality chemicals." },
+  "Pool design creation and construction.": { me: "Izrada projekta i izgradnja bazena.", en: "Pool design creation and construction." },
+  "Ready for a Cleaner, Healthier Pool?": { me: "Spremni za čistiji i zdraviji bazen?", en: "Ready for a Cleaner, Healthier Pool?" },
+  "No contracts, no hidden fees, and a team that shows up on time.": { me: "Bez ugovora, skrivenih troškova i kašnjenja.", en: "No contracts, no hidden fees, and a team that shows up on time." },
+  "4.9/5 from 1,200+ owners": { me: "4,9/5 od više od 1.200 vlasnika", en: "4.9/5 from 1,200+ owners" },
+  "or call us": { me: "ili nas pozovite", en: "or call us" },
+  "Location": { me: "Lokacija", en: "Location" },
+  "Official warranty": { me: "Zvanična garancija", en: "Official warranty" },
+  "On all equipment": { me: "Na svu opremu", en: "On all equipment" },
+  "Fast delivery": { me: "Brza dostava", en: "Fast delivery" },
+  "Across Montenegro": { me: "Širom Crne Gore", en: "Across Montenegro" },
+  "Expert support": { me: "Stručna podrška", en: "Expert support" },
+  "Before and after purchase": { me: "Prije i poslije kupovine", en: "Before and after purchase" },
+  "Read post": { me: "Pročitajte članak", en: "Read post" },
+  "Oprema kojoj vjeruju stručnjaci.": { me: "Oprema kojoj vjeruju stručnjaci.", en: "Equipment trusted by professionals." },
+  "Izgradnju bazena možete dogovoriti na više načina:": { me: "Izgradnju bazena možete dogovoriti na više načina:", en: "There are several ways to arrange your pool construction:" },
+  "Dostava kompletne bazenske tehnike koja uključuje sve što vam treba za vaš bazen, ugradnja bazenskih komponenti uključujući i testiranje i puštanje u konačan rad. Sve građevinske radove rade vaši građevinari uz prethodni dogovor s nama i naše savete te uz konstantan naš nadzor.": { me: "Dostava kompletne bazenske tehnike koja uključuje sve što vam treba za vaš bazen, ugradnja bazenskih komponenti uključujući i testiranje i puštanje u konačan rad. Sve građevinske radove rade vaši građevinari uz prethodni dogovor s nama i naše savete te uz konstantan naš nadzor.", en: "We supply complete pool equipment with everything needed for your pool, install the components, test the system and commission it. Your construction team carries out the building work with prior coordination, our guidance and ongoing supervision." },
+  "Vaši betonski građevinski radovi uz naše sve gore navedeno te naše završne građevinske radove kao što su izravnavajući sloj na betonsku školjku (kao priprema za hidroizolaciju), postavljanje hidroizolacije, postavljanje bazenskog rubnog kamena i keramike.": { me: "Vaši betonski građevinski radovi uz naše sve gore navedeno te naše završne građevinske radove kao što su izravnavajući sloj na betonsku školjku (kao priprema za hidroizolaciju), postavljanje hidroizolacije, postavljanje bazenskog rubnog kamena i keramike.", en: "Your team completes the concrete work while we provide all the services above and the final construction work: levelling the concrete shell for waterproofing, installing waterproofing, pool coping stones and ceramic finishes." },
+  "The Basics of Pool Water Balance": { me: "Osnove balansa vode u bazenu", en: "The Basics of Pool Water Balance" },
+  "GET A FREE QUOTE": { me: "ZATRAŽITE PONUDU", en: "GET A FREE QUOTE" },
+  "How often should my pool be cleaned?": { me: "Koliko često treba čistiti bazen?", en: "How often should my pool be cleaned?" },
+  "For most pools, regular weekly cleaning helps keep the water clear, balanced, and ready to enjoy. The ideal schedule can vary depending on pool size, usage, and surroundings.": { me: "Za većinu bazena redovno sedmično čišćenje održava vodu bistrom, uravnoteženom i spremnom za uživanje. Idealan raspored zavisi od veličine bazena, korišćenja i okruženja.", en: "For most pools, regular weekly cleaning helps keep the water clear, balanced, and ready to enjoy. The ideal schedule can vary depending on pool size, usage, and surroundings." },
+  "What does regular pool maintenance include?": { me: "Šta obuhvata redovno održavanje bazena?", en: "What does regular pool maintenance include?" },
+  "Regular maintenance includes skimming debris, vacuuming, brushing pool surfaces, cleaning filters, checking circulation equipment, and balancing water chemistry.": { me: "Redovno održavanje obuhvata uklanjanje nečistoća, usisavanje, četkanje površina, čišćenje filtera, provjeru cirkulacione opreme i balans hemije vode.", en: "Regular maintenance includes skimming debris, vacuuming, brushing pool surfaces, cleaning filters, checking circulation equipment, and balancing water chemistry." },
+  "Do you offer pool repairs?": { me: "Da li nudite popravke bazena?", en: "Do you offer pool repairs?" },
+  "Yes. We diagnose and repair pumps, filters, pipes, valves, lighting, and other essential pool equipment.": { me: "Da. Dijagnostikujemo i popravljamo pumpe, filtere, cijevi, ventile, rasvjetu i drugu važnu opremu za bazen.", en: "Yes. We diagnose and repair pumps, filters, pipes, valves, lighting, and other essential pool equipment." },
+  "Do you test pool water?": { me: "Da li testirate vodu u bazenu?", en: "Do you test pool water?" },
+  "Yes. We test and balance chlorine, pH, alkalinity, and other key water parameters to keep your pool safe and clear.": { me: "Da. Testiramo i balansiramo hlor, pH, alkalnost i druge ključne parametre kako bi vaš bazen bio bezbjedan i bistar.", en: "Yes. We test and balance chlorine, pH, alkalinity, and other key water parameters to keep your pool safe and clear." },
+  "Do you offer regular service plans?": { me: "Da li nudite redovne servisne pakete?", en: "Do you offer regular service plans?" }
+};
+const aquaOriginalText = new WeakMap();
+const normalizeAquaCopy = (value) => String(value || "").replace(/\s+/g, " ").trim();
+const aquaCopyByPhrase = new Map();
+Object.keys(TRANSLATIONS.en).forEach((key) => {
+  const english = TRANSLATIONS.en[key];
+  const montenegrin = TRANSLATIONS.me[key];
+  if (typeof english !== "string" || typeof montenegrin !== "string") return;
+  const copy = { en: english, me: montenegrin };
+  [english, montenegrin].forEach((phrase) => aquaCopyByPhrase.set(normalizeAquaCopy(phrase), copy));
+});
+Object.entries(AQUA_COPY).forEach(([source, copy]) => {
+  [source, copy.me, copy.en].forEach((phrase) => aquaCopyByPhrase.set(normalizeAquaCopy(phrase), copy));
+});
+function applyAquaCopy(language) {
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  for (let node; (node = walker.nextNode()); ) {
+    if (node.parentElement?.closest("script, style")) continue;
+    const original = aquaOriginalText.get(node) || node.nodeValue.trim();
+    if (!aquaOriginalText.has(node)) aquaOriginalText.set(node, original);
+    const copy = aquaCopyByPhrase.get(normalizeAquaCopy(original));
+    if (copy) {
+      const leadingWhitespace = node.nodeValue.match(/^\s*/)?.[0] || "";
+      const trailingWhitespace = node.nodeValue.match(/\s*$/)?.[0] || "";
+      node.nodeValue = `${leadingWhitespace}${copy[language] || copy.en}${trailingWhitespace}`;
+    }
+  }
+}
+
+const ARTICLE_ME = {
+  cleaning: {
+    kicker: "Vodič za održavanje bazena", title: "Koliko često treba čistiti bazen?", meta: "5 min čitanja",
+    intro: "Čist bazen rezultat je jednostavne rutine, a ne povremenog hitnog čišćenja. Vlasnicima bazena u Ulcinju i širom Crne Gore sedmični plan održavanja čuva vodu prijatnom, opremu efikasnom i male probleme pod kontrolom.",
+    body: `<div class="article-body"><h2>Zašto je redovno čišćenje važno</h2><p>Lišće, krema za sunčanje, prašina i sitne nečistoće ulaze i u pokriven bazen. Ako ostanu u vodi, opterećuju filtraciju i stvaraju uslove za razvoj algi. Redovno čišćenje pomaže da se na vrijeme uoče začepljen skimer, slab povratni mlaz ili promjena nivoa vode.</p><h2>Praktična sedmična rutina</h2><p>Većini privatnih bazena potreban je kratak pregled svaka dva do tri dana i temeljno čišćenje jednom sedmično tokom sezone.</p><ul><li>Uklonite nečistoće sa površine i ispraznite korpe skimera.</li><li>Očetkajte zidove, stepenice i vodenu liniju, zatim usisajte dno.</li><li>Testirajte pH, dezinfekciono sredstvo i ukupnu alkalnost.</li><li>Provjerite korpu pumpe, pritisak filtera i vidljive spojeve.</li></ul><figure class="article-image"><img src="assets/services/pool-maintenance.jpeg" alt="Oprema za održavanje bazena pored bazena"><figcaption>Redovan pregled štiti pumpu, filter i kvalitet vode.</figcaption></figure><h2>Kada bazen zahtijeva dodatnu pažnju</h2><p>Nakon oluje, intenzivnog korišćenja ili dugog toplog perioda uradite dodatno testiranje i čišćenje. Mutna voda, klizava površina, jak miris hemikalija ili slaba cirkulacija znak su da treba provjeriti uzrok, a ne samo dodati više hemije.</p><h2>Profesionalno održavanje u Ulcinju</h2><p>Aquatech Vision pruža savjetovanje, ugradnju opreme i redovno održavanje privatnih bazena u Ulcinju. Plan prilagođen vašem bazenu omogućava da voda uvijek bude spremna za uživanje.</p></div>`,
+    calloutTitle: "Potrebna vam je pomoć oko održavanja?", calloutText: "Pitajte Aquatech Vision za plan održavanja prilagođen vašem bazenu i opremi.", calloutButton: "Pozovite +382 67 182 456",
+    documentTitle: "Koliko često treba čistiti bazen? | Aquatech Vision", description: "Saznajte koliko često treba čistiti bazen: skimming, usisavanje, testiranje vode i profesionalno održavanje bazena u Crnoj Gori."
+  },
+  chemistry: {
+    kicker: "Vodič za njegu vode", title: "Vodič za početnike: hemija vode u bazenu", meta: "6 min čitanja",
+    intro: "Hemija vode u bazenu ne mora biti komplikovana. Pouzdano testiranje i postepeno doziranje održavaju vodu bistrom, prijatnom i bezbjednom za sve koji je koriste.",
+    body: `<div class="article-body"><h2>Počnite sa tri osnovna mjerenja</h2><p>Svaki bazen ima drugačiju zapreminu, završnu obradu i opterećenje, ali tri vrijednosti vode većinu odluka o održavanju. Testirajte ih najmanje jednom sedmično, a češće tokom velikih vrućina ili intenzivnog korišćenja.</p><ul><li><strong>pH:</strong> utiče na komfor kupanja i djelovanje dezinfekcionog sredstva.</li><li><strong>Dezinfekciono sredstvo:</strong> hlor ili odgovarajući proizvod kontroliše bakterije i organske nečistoće.</li><li><strong>Ukupna alkalnost:</strong> stabilizuje pH i sprječava nagle promjene.</li></ul><h2>Balansirana voda štiti opremu</h2><p>Voda koja je stalno van balansa može oštetiti metalne djelove, zaptivke, fuge i obloge. Tačno mjerenje prije doziranja produžava vijek pumpe i filtera.</p><figure class="article-image"><img src="assets/services/equipment-sales.png" alt="Pumpa i filterska oprema za bazen"><figcaption>Dobra hemija vode i pravilno odabrana oprema rade zajedno.</figcaption></figure><h2>Sigurno podešavanje hemije</h2><p>Pročitajte uputstvo proizvoda, izračunajte zapreminu bazena i dodajte samo potrebnu količinu. Pustite cirkulaciju tokom doziranja i nikada ne miješajte proizvode direktno jedan sa drugim.</p><h2>Kada pozvati stručnjaka</h2><p>Mutna voda, brzo trošenje hlora, fleke ili nestabilan pH mogu ukazivati na problem filtracije ili cirkulacije. Aquatech Vision testira vodu i preporučuje odgovarajuće proizvode za bazene u Ulcinju.</p></div>`,
+    calloutTitle: "Želite jasan plan njege vode?", calloutText: "Kontaktirajte Aquatech Vision za izbor hemije i rješavanje problema sa vodom.", calloutButton: "Pozovite +382 67 182 456",
+    documentTitle: "Vodič za hemiju vode u bazenu | Aquatech Vision", description: "Jednostavan vodič za pH, hlor, alkalnost i testiranje vode za bezbjedan i bistar bazen u Crnoj Gori."
+  },
+  opening: {
+    kicker: "Sezonski vodič za bazen", title: "Kontrolna lista za proljećno otvaranje bazena", meta: "4 min čitanja",
+    intro: "Pravilno otvaranje bazena u proljeće određuje kvalitet cijele sezone. Miran pristup korak po korak štiti opremu, olakšava balansiranje vode i donosi čist bazen od prvog toplog dana.",
+    body: `<div class="article-body"><h2>Pregled prije punjenja i pokretanja</h2><p>Pažljivo uklonite zimski pokrivač kako nečistoće ne bi ušle u vodu. Pregledajte školjku bazena, pločice, skimere, vidljive cijevi i prostor pumpe. Provjerite pukotine, spojeve i ventile prije pokretanja cirkulacije.</p><h2>Pripremite filtracioni sistem</h2><p>Ispraznite korpu pumpe, provjerite zaptivku poklopca i otvorite potrebne ventile. Očistite ili isperite filter prema njegovom tipu, zatim pokrenite cirkulaciju i provjerite ima li curenja ili slabog protoka.</p><figure class="article-image"><img src="assets/services/equipment-installation.png" alt="Tehničar radi na opremi bazena"><figcaption>Pregled spojeva i cirkulacije prije sezone sprječava neprijatna iznenađenja.</figcaption></figure><h2>Kontrolna lista za otvaranje</h2><ul><li>Uklonite nečistoće sa pokrivača i očistite vodenu liniju.</li><li>Provjerite pumpu, filter, ventile i električne komande.</li><li>Testirajte alkalnost, pH i dezinfekciono sredstvo.</li><li>Očetkajte površine i usisajte sediment sa dna.</li><li>Provjerite ljestve, odvode i sigurnosnu opremu.</li></ul><h2>Podrška za otvaranje bazena u Ulcinju</h2><p>Aquatech Vision pomaže vlasnicima bazena u Ulcinju pri puštanju opreme u rad, izboru hemije i sezonskom održavanju.</p></div>`,
+    calloutTitle: "Započnite sezonu bez brige", calloutText: "Dogovorite pomoć oko opreme ili sezonskog otvaranja bazena sa Aquatech Vision.", calloutButton: "Pozovite +382 67 182 456",
+    documentTitle: "Kontrolna lista za otvaranje bazena | Aquatech Vision", description: "Pripremite bazen, filtraciju i hemiju vode za novu sezonu uz praktičnu kontrolnu listu za Crnu Goru."
+  },
+  balance: {
+    kicker: "Vodič za vodu u bazenu", title: "Osnove balansa vode u bazenu", meta: "5 min čitanja",
+    intro: "Balansirana voda izgleda bistro, prijatna je za kupanje i omogućava opremi da radi kako treba. Razumijevanje odnosa pH vrijednosti, alkalnosti, dezinfekcije i cirkulacije osnova je pouzdane njege bazena.",
+    body: `<div class="article-body"><h2>Šta znači balansirana voda?</h2><p>Balans vode nije samo jedan broj. To je odnos više mjerenja koja utiču na komfor kupača, djelovanje dezinfekcionog sredstva i stanje konstrukcije bazena. Dosljedno testiranje je efikasnije od reagovanja tek kada voda izgleda loše.</p><h2>Uloga pH vrijednosti i alkalnosti</h2><p>pH utiče na osjećaj vode i efikasnost dezinfekcije. Ukupna alkalnost pomaže pH vrijednosti da ostane stabilna. Kada je alkalnost preniska, pH brzo oscilira; kada je previsoka, pH je teško korigovati.</p><figure class="article-image"><img src="assets/services/pool-design-construction.jpeg" alt="Priprema bazena i filtracije"><figcaption>Dobro projektovan sistem bazena olakšava stabilan balans vode i održavanje.</figcaption></figure><h2>Dezinfekcija i cirkulacija rade zajedno</h2><p>Dezinfekciono sredstvo obrađuje nečistoće, a cirkulacija raspoređuje tretiranu vodu kroz cijeli bazen. Čist filter, odgovarajuća pumpa i prohodni skimeri sprječavaju zone u kojima se skupljaju nečistoće i alge.</p><h2>Jednostavne navike za stabilnu vodu</h2><ul><li>Testirajte vodu istim danima svake sedmice.</li><li>Pratite doziranje proizvoda za bazene.</li><li>Čistite korpe i filter da cirkulacija ostane efikasna.</li><li>Potražite savjet ako se vrijednosti stalno vraćaju van preporučenog opsega.</li></ul><h2>Njega vode za bazene u Crnoj Gori</h2><p>Aquatech Vision pomaže vlasnicima bazena u Ulcinju da izaberu odgovarajuću opremu, hemiju i plan održavanja za njihove uslove.</p></div>`,
+    calloutTitle: "Održavajte vodu u balansu", calloutText: "Kontaktirajte Aquatech Vision za hemiju, opremu i profesionalno održavanje bazena.", calloutButton: "Pozovite +382 67 182 456",
+    documentTitle: "Osnove balansa vode u bazenu | Aquatech Vision", description: "Saznajte osnove pH vrijednosti, alkalnosti, dezinfekcije i cirkulacije za bistar i bezbjedan bazen u Ulcinju."
+  }
+};
+const articleOriginals = new WeakMap();
+function applyArticleTranslation(language) {
+  const articleId = document.body.dataset.article;
+  const translation = ARTICLE_ME[articleId];
+  const article = document.querySelector(".article-main");
+  const hero = document.querySelector(".article-hero");
+  if (!translation || !article || !hero) return;
+  if (!articleOriginals.has(article)) articleOriginals.set(article, { main: article.innerHTML, kicker: hero.querySelector(".article-kicker")?.textContent, title: hero.querySelector("h1")?.textContent, meta: hero.querySelector(".article-meta span")?.textContent, documentTitle: document.title, description: document.querySelector('meta[name="description"]')?.content });
+  const original = articleOriginals.get(article);
+  if (language === "me") {
+    article.innerHTML = `<p class="article-intro">${translation.intro}</p>${translation.body}<aside class="article-callout"><h2>${translation.calloutTitle}</h2><p>${translation.calloutText}</p><a href="tel:+38267182456">${translation.calloutButton}</a></aside>`;
+    hero.querySelector(".article-kicker").textContent = translation.kicker;
+    hero.querySelector("h1").textContent = translation.title;
+    hero.querySelector(".article-meta span").textContent = translation.meta;
+    document.title = translation.documentTitle;
+    const description = document.querySelector('meta[name="description"]'); if (description) description.content = translation.description;
+  } else {
+    article.innerHTML = original.main;
+    hero.querySelector(".article-kicker").textContent = original.kicker;
+    hero.querySelector("h1").textContent = original.title;
+    hero.querySelector(".article-meta span").textContent = original.meta;
+    document.title = original.documentTitle;
+    const description = document.querySelector('meta[name="description"]'); if (description) description.content = original.description;
+  }
+}
+
+const LANGUAGE_KEY = "aquatechVisionLanguage";
+const DEFAULT_LANGUAGE = "me";
 
 function detectSystemLanguage() {
   const languages = navigator.languages?.length ? navigator.languages : [navigator.language || DEFAULT_LANGUAGE];
@@ -503,7 +663,7 @@ function detectSystemLanguage() {
 
 function getCurrentLanguage() {
   const savedLanguage = localStorage.getItem(LANGUAGE_KEY);
-  return TRANSLATIONS[savedLanguage] ? savedLanguage : detectSystemLanguage();
+  return ["me", "en"].includes(savedLanguage) ? savedLanguage : DEFAULT_LANGUAGE;
 }
 
 function t(key, replacements = {}) {
@@ -523,36 +683,51 @@ function categoryLabel(category) {
 function applyTranslations() {
   const language = getCurrentLanguage();
   const dictionary = TRANSLATIONS[language];
-  document.documentElement.lang = dictionary.lang;
-  document.documentElement.dataset.language = language;
+  const applyStaticTranslations = () => {
+    document.documentElement.lang = dictionary.lang;
+    document.documentElement.dataset.language = language;
 
-  document.querySelectorAll("[data-i18n]").forEach((node) => {
-    const key = node.dataset.i18n;
-    if (dictionary[key] || TRANSLATIONS[DEFAULT_LANGUAGE][key]) node.textContent = t(key);
-  });
+    document.querySelectorAll("[data-i18n]").forEach((node) => {
+      const key = node.dataset.i18n;
+      if (dictionary[key] || TRANSLATIONS[DEFAULT_LANGUAGE][key]) node.textContent = t(key);
+    });
 
-  document.querySelectorAll("[data-i18n-html]").forEach((node) => {
-    const key = node.dataset.i18nHtml;
-    if (dictionary[key] || TRANSLATIONS[DEFAULT_LANGUAGE][key]) node.innerHTML = t(key);
-  });
+    document.querySelectorAll("[data-i18n-html]").forEach((node) => {
+      const key = node.dataset.i18nHtml;
+      if (dictionary[key] || TRANSLATIONS[DEFAULT_LANGUAGE][key]) node.innerHTML = t(key);
+    });
 
-  document.querySelectorAll("[data-lang]").forEach((button) => {
-    const isActive = button.dataset.lang === language;
-    button.classList.toggle("active", isActive);
-    button.setAttribute("aria-pressed", String(isActive));
-  });
+    document.querySelectorAll("[data-lang]").forEach((button) => {
+      const isActive = button.dataset.lang === language;
+      button.classList.toggle("active", isActive);
+      button.setAttribute("aria-pressed", String(isActive));
+    });
 
-  document.querySelectorAll("[data-i18n-placeholder]").forEach((node) => {
-    const key = node.dataset.i18nPlaceholder;
-    if (dictionary[key] || TRANSLATIONS[DEFAULT_LANGUAGE][key]) node.setAttribute("placeholder", t(key));
-  });
+    document.querySelectorAll("[data-i18n-placeholder]").forEach((node) => {
+      const key = node.dataset.i18nPlaceholder;
+      if (dictionary[key] || TRANSLATIONS[DEFAULT_LANGUAGE][key]) node.setAttribute("placeholder", t(key));
+    });
 
-  document.querySelectorAll("[data-i18n-aria-label]").forEach((node) => {
-    const key = node.dataset.i18nAriaLabel;
-    if (dictionary[key] || TRANSLATIONS[DEFAULT_LANGUAGE][key]) node.setAttribute("aria-label", t(key));
-  });
+    document.querySelectorAll("[data-i18n-aria-label]").forEach((node) => {
+      const key = node.dataset.i18nAriaLabel;
+      if (dictionary[key] || TRANSLATIONS[DEFAULT_LANGUAGE][key]) node.setAttribute("aria-label", t(key));
+    });
+  };
+
+  applyStaticTranslations();
+  applyArticleTranslation(language);
+  applyAquaCopy(language);
 
   window.dispatchEvent(new CustomEvent("languagechange", { detail: { language } }));
+
+  // Catalog and product views are rendered by languagechange handlers. Run one
+  // final pass in the next frame so their newly created DOM is translated too.
+  requestAnimationFrame(() => {
+    if (getCurrentLanguage() !== language) return;
+    applyStaticTranslations();
+    applyArticleTranslation(language);
+    applyAquaCopy(language);
+  });
 }
 
 function setLanguage(language) {

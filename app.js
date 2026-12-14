@@ -1,4 +1,13 @@
 (() => {
+  const tabIcon = "assets/aquatechvisiondrop.png";
+  const favicon = document.querySelector('link[rel~="icon"]') || document.head.appendChild(document.createElement("link"));
+  favicon.rel = "icon";
+  favicon.type = "image/png";
+  favicon.href = tabIcon;
+  const touchIcon = document.querySelector('link[rel="apple-touch-icon"]') || document.head.appendChild(document.createElement("link"));
+  touchIcon.rel = "apple-touch-icon";
+  touchIcon.href = tabIcon;
+
   document.querySelectorAll('[data-av-name="Navigation"]').forEach((navigation) => navigation.remove());
   const aboutStatement = document.querySelector('#about [data-av-name="Statement Text"] h2');
   if (aboutStatement) aboutStatement.style.setProperty("font-size", "19.5px", "important");
@@ -8,6 +17,12 @@
 
   const howItWorks = document.querySelector('[data-av-name="How It Works"]');
   howItWorks?.querySelectorAll('article h3, article [aria-hidden="true"]').forEach((element) => element.remove());
+
+  // The former About section is removed, so restart the visible section count at Services.
+  document.querySelectorAll('#main [data-av-name="Section Header"]').forEach((sectionHeader, index) => {
+    const number = sectionHeader.querySelector('[data-av-name="Num"] p');
+    if (number) number.textContent = String(index + 1).padStart(2, "0");
+  });
 
   document.querySelectorAll('#services a').forEach((serviceLink) => {
     serviceLink.removeAttribute("href");
@@ -21,14 +36,36 @@
     "Pool Maintenance": ["assets/services/pool-maintenance.jpeg", "Pool maintenance technician"],
     "Pool Design & Construction": ["assets/services/pool-design-construction.jpeg", "Pool design and construction"],
   };
+  const servicePreloads = new Map(Object.values(serviceImages).map(([source]) => {
+    const preload = new Image();
+    preload.decoding = "async";
+    preload.fetchPriority = "high";
+    preload.src = source;
+    return [source, preload];
+  }));
   document.querySelectorAll('#services [data-av-name="Service Card"]').forEach((serviceCard) => {
     const serviceTitle = serviceCard.querySelector('[data-av-name="Title"]')?.textContent.trim();
     const image = serviceImages[serviceTitle];
     if (!image) return;
     serviceCard.querySelectorAll('img').forEach((serviceImage) => {
+      const imageFrame = serviceImage.parentElement;
+      imageFrame?.classList.add("av-service-image-frame");
+      imageFrame?.style.setProperty("--av-service-image", `url("${image[0]}")`);
+      serviceImage.loading = "eager";
+      serviceImage.decoding = "async";
+      serviceImage.fetchPriority = "high";
       serviceImage.src = image[0];
       serviceImage.removeAttribute("srcset");
+      serviceImage.removeAttribute("sizes");
       serviceImage.alt = image[1];
+      const markReady = () => imageFrame?.classList.add("av-service-image-ready");
+      if (serviceImage.complete && serviceImage.naturalWidth) markReady();
+      serviceImage.addEventListener("load", markReady, { once: true });
+      serviceImage.addEventListener("error", () => {
+        if (serviceImage.dataset.retry) return;
+        serviceImage.dataset.retry = "true";
+        serviceImage.src = `${image[0]}?retry=1`;
+      }, { once: true });
     });
   });
 
@@ -154,14 +191,15 @@
 
   const isCatalogPage = document.body.classList.contains("catalog-page");
   const isInnerPage = isCatalogPage || document.body.classList.contains("article-page");
+  const translate = (key, fallback) => window.i18n?.t(key) || fallback;
+  const languageSwitch = `<div class="site-header__languages" data-i18n-aria-label="languageSelector" aria-label="Choose language"><button type="button" data-lang="me" aria-pressed="false">ME</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div>`;
   const header = document.createElement("header");
   header.className = "site-header";
   header.innerHTML = isInnerPage
-    ? '<a class="site-header__logo" href="index.html" aria-label="Aquatech Vision home"><img src="assets/aquatechvision-logo-v2.png" alt="Aquatech Vision"></a><nav class="site-header__nav" aria-label="Primary navigation"><a href="index.html">Home</a><a href="store.html">Store</a><a href="index.html#top">About Us</a><a href="index.html#services">Services</a><a href="index.html#contact">Contact</a></nav><a class="site-header__cta" href="store.html">Store</a><button class="site-header__menu" type="button" aria-expanded="false" aria-label="Open menu"><span></span><span></span></button>'
-    : '<a class="site-header__logo" href="#top" aria-label="Aquatech Vision home"><img src="assets/aquatechvision-logo-v2.png" alt="Aquatech Vision"></a><nav class="site-header__nav" aria-label="Primary navigation"><a href="#top">Home</a><a href="#equipment-store">Store</a><a href="#top">About Us</a><a href="#services">Services</a><a href="#contact">Contact</a></nav><a class="site-header__cta" href="store.html">Store</a><button class="site-header__menu" type="button" aria-expanded="false" aria-label="Open menu"><span></span><span></span></button>';
+    ? `<a class="site-header__logo" href="index.html" aria-label="Aquatech Vision home"><img src="assets/aquatech-vision-logo.png" alt="Aquatech Vision"></a><nav class="site-header__nav" aria-label="Primary navigation"><a href="index.html" data-i18n="navHome">${translate("navHome", "Home")}</a><a href="store.html" data-i18n="navStoreShort">${translate("navStoreShort", "Store")}</a><a href="index.html#top" data-i18n="navAbout">${translate("navAbout", "About Us")}</a><a href="index.html#services" data-i18n="navServicesShort">${translate("navServicesShort", "Services")}</a><a href="index.html#contact" data-i18n="navContact">${translate("navContact", "Contact")}</a></nav>${languageSwitch}<button class="site-header__menu" type="button" aria-expanded="false" data-i18n-aria-label="menuLabel" aria-label="Open menu"><span></span><span></span></button>`
+    : `<a class="site-header__logo" href="#top" aria-label="Aquatech Vision home"><img src="assets/aquatech-vision-logo.png" alt="Aquatech Vision"></a><nav class="site-header__nav" aria-label="Primary navigation"><a href="#top" data-i18n="navHome">${translate("navHome", "Home")}</a><a href="store.html" data-i18n="navStoreShort">${translate("navStoreShort", "Store")}</a><a href="#top" data-i18n="navAbout">${translate("navAbout", "About Us")}</a><a href="#services" data-i18n="navServicesShort">${translate("navServicesShort", "Services")}</a><a href="#contact" data-i18n="navContact">${translate("navContact", "Contact")}</a></nav>${languageSwitch}<button class="site-header__menu" type="button" aria-expanded="false" data-i18n-aria-label="menuLabel" aria-label="Open menu"><span></span><span></span></button>`;
   document.body.prepend(header);
   document.body.id = "top";
-  header.querySelector(".site-header__cta")?.remove();
 
   const nav = header.querySelector(".site-header__nav");
   const menu = header.querySelector(".site-header__menu");
@@ -200,12 +238,12 @@
 
   });
   const sharedFooterLinks = isInnerPage
-    ? '<a href="index.html">Home</a><a href="store.html">Store</a><a href="index.html#top">About Us</a><a href="index.html#services">Services</a><a href="index.html#contact">Contact</a>'
-    : '<a href="#top">Home</a><a href="#equipment-store">Store</a><a href="#top">About Us</a><a href="#services">Services</a><a href="#contact">Contact</a>';
+    ? `<a href="index.html" data-i18n="navHome">${translate("navHome", "Home")}</a><a href="store.html" data-i18n="navStoreShort">${translate("navStoreShort", "Store")}</a><a href="index.html#top" data-i18n="navAbout">${translate("navAbout", "About Us")}</a><a href="index.html#services" data-i18n="navServicesShort">${translate("navServicesShort", "Services")}</a><a href="index.html#contact" data-i18n="navContact">${translate("navContact", "Contact")}</a>`
+    : `<a href="#top" data-i18n="navHome">${translate("navHome", "Home")}</a><a href="#equipment-store" data-i18n="navStoreShort">${translate("navStoreShort", "Store")}</a><a href="#top" data-i18n="navAbout">${translate("navAbout", "About Us")}</a><a href="#services" data-i18n="navServicesShort">${translate("navServicesShort", "Services")}</a><a href="#contact" data-i18n="navContact">${translate("navContact", "Contact")}</a>`;
   document.querySelectorAll("footer").forEach((footer) => {
     footer.className = "av-shared-footer";
     footer.id = "contact";
-    footer.innerHTML = `<div class="av-shared-footer__row"><p class="av-shared-footer__title">Quick Links</p><nav class="av-shared-footer__links" aria-label="Footer navigation">${sharedFooterLinks}</nav><a class="av-shared-footer__instagram" href="https://www.instagram.com/aquatechvision/" target="_blank" rel="noopener" aria-label="Aquatech Vision on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="1"></circle></svg>Instagram</a></div><p class="av-shared-footer__copyright">© 2026 Aquatech Vision. All rights reserved.</p>`;
+    footer.innerHTML = `<div class="av-shared-footer__row"><p class="av-shared-footer__title" data-i18n="quickLinks">${translate("quickLinks", "Quick Links")}</p><nav class="av-shared-footer__links" aria-label="Footer navigation">${sharedFooterLinks}</nav><a class="av-shared-footer__instagram" href="https://www.instagram.com/aquatechvision/" target="_blank" rel="noopener" aria-label="Aquatech Vision on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="1"></circle></svg>Instagram</a></div><p class="av-shared-footer__copyright">© 2026 Aquatech Vision. All rights reserved.</p>`;
   });
   document.querySelectorAll('.av-shared-footer a[href^="#"]').forEach((link) => link.addEventListener("click", (event) => {
     const target = document.querySelector(link.getAttribute("href"));
@@ -256,7 +294,7 @@
       productGrid.innerHTML = picks.map((index) => products[index % products.length]).map(({ product, category }, index) => {
         const price = typeof productMetaPrice === "function" ? productMetaPrice(product) : product.price;
         const query = new URLSearchParams({ category, product: product.name });
-        return `<a class="equipment-card" href="product.html?${query}"><span class="equipment-card__badge">${index === 0 ? "Expert choice" : "In stock"}</span><img src="${product.image}" alt="${product.name}"><div><small>${category}</small><h3>${product.name}</h3><strong>${price == null ? "Price on request" : `${price} EUR`}</strong><i>↗</i></div></a>`;
+        return `<a class="equipment-card" href="product.html?${query}"><span class="equipment-card__badge">In stock</span><img loading="lazy" decoding="async" src="${product.image}" alt="${product.name}"><div><small>${category}</small><h3>${product.name}</h3><strong>${price == null ? "Price on request" : `${price} EUR`}</strong><i>↗</i></div></a>`;
       }).join("");
     }
   }
@@ -289,5 +327,66 @@
       const match = size.match(/([\d.]+)px/);
       if (match && /AquatechVision/.test(el.textContent)) el.style.setProperty("--av-font-size", `${Number(match[1]) / 2}px`);
     }
+  }
+
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const heroPhoto = hero?.querySelector('[data-av-name="Hero Photo"] img');
+  if (hero && !reducedMotion) {
+    const heroTitle = hero.querySelector('[data-av-name="Title"]');
+    const heroMotionItems = [heroTitle, hero.querySelector(".hero-left-company-copy"), hero.querySelector(".hero-store-button")].filter(Boolean);
+    heroMotionItems.forEach((item, index) => {
+      item.classList.add("av-hero-entrance");
+      item.style.setProperty("--av-motion-delay", `${index * 110}ms`);
+    });
+    const scrollCue = document.createElement("div");
+    scrollCue.className = "av-hero-scroll-cue";
+    scrollCue.setAttribute("aria-hidden", "true");
+    scrollCue.innerHTML = '<small>Scroll to explore</small><span></span>';
+    hero.append(scrollCue);
+    requestAnimationFrame(() => hero.classList.add("av-hero-motion-ready"));
+
+    let parallaxFrame = 0;
+    const updateHeroParallax = () => {
+      parallaxFrame = 0;
+      if (!heroPhoto) return;
+      const progress = Math.max(0, Math.min(1, window.scrollY / hero.offsetHeight));
+      heroPhoto.style.setProperty("--av-parallax-y", `${Math.round(progress * 52)}px`);
+    };
+    updateHeroParallax();
+    window.addEventListener("scroll", () => {
+      if (!parallaxFrame) parallaxFrame = requestAnimationFrame(updateHeroParallax);
+    }, { passive: true });
+  }
+
+  if (!reducedMotion && "IntersectionObserver" in window) {
+    const motionGroups = [
+      ['.equipment-preview__head', 0],
+      ['.equipment-card', 70],
+      ['.equipment-preview__trust', 0],
+      ['[data-av-name="How It Works"] [data-av-name="Section Header"]', 0],
+      ['[data-av-name="How It Works"] [data-av-name="Step 1"], [data-av-name="How It Works"] [data-av-name="Step 2"]', 110],
+      ['#services [data-av-name="Section Header"]', 0],
+      ['#services [data-av-name="Service Card"]', 95],
+      ['section[data-av-name="Client Reviews"] [data-av-name="Section Header"], section[data-av-name="Client Reviews"] [data-av-name="Testimonials"]', 100],
+      ['section[data-av-name="FAQ"] [data-av-name="Section Header"], section[data-av-name="FAQ"] .av-faq-item', 75],
+      ['section[data-av-name="Latest Articles"] [data-av-name="Section Header"], section[data-av-name="Latest Articles"] [data-av-name="Blog Card"]', 85],
+    ];
+    const revealTargets = [];
+    motionGroups.forEach(([selector, stagger]) => {
+      [...document.querySelectorAll(selector)].filter((item) => item.getClientRects().length > 0).forEach((item, index) => {
+        if (item.dataset.motionReveal) return;
+        item.dataset.motionReveal = "";
+        item.style.setProperty("--av-reveal-delay", `${Math.min(index * stagger, 420)}ms`);
+        revealTargets.push(item);
+      });
+    });
+    const revealObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("av-is-revealed");
+        observer.unobserve(entry.target);
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -7%" });
+    revealTargets.forEach((target) => revealObserver.observe(target));
   }
 })();

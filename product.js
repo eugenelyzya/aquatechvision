@@ -39,7 +39,7 @@ function documentButton(item, key) {
 
 function renderProduct() {
   if (!category || !product || HIDDEN_PRODUCTS.has(product.name)) {
-    document.title = `${window.i18n.t("productNotFound")} | Pool Life`;
+    document.title = `${window.i18n.t("productNotFound")} | Aquatech Vision`;
     productRoot.innerHTML = `<section class="missing-product"><div><p class="eyebrow">404</p><h1>${escapeHtml(window.i18n.t("productNotFoundText"))}</h1><a class="button button-primary" href="store.html"><span>${escapeHtml(window.i18n.t("backToStore"))}</span>${icon("arrow-right")}</a></div></section>`;
     return;
   }
@@ -47,7 +47,7 @@ function renderProduct() {
   const name = displayProductName(product);
   const description = displayProductDescription(product);
   const categoryLabel = window.i18n.categoryLabel(category.category);
-  document.title = `${name} | Pool Life`;
+  document.title = `${name} | Aquatech Vision`;
   productRoot.innerHTML = `
     <nav class="product-breadcrumb" aria-label="Breadcrumb"><a href="store.html">${escapeHtml(window.i18n.t("navStore"))}</a><span>/</span><a href="store.html?category=${encodeURIComponent(category.category)}">${escapeHtml(categoryLabel)}</a><span>/</span><span aria-current="page">${escapeHtml(name)}</span></nav>
     <section class="product-detail">
@@ -68,7 +68,7 @@ function renderProduct() {
         </div>
       </aside>
     </section>`;
-  window.PoolLifeMotion?.refresh(productRoot);
+window.AquatechMotion?.refresh(productRoot);
 }
 
 window.addEventListener("languagechange", renderProduct);

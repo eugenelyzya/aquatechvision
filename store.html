@@ -32,18 +32,6 @@
     
 
     <main class="store-page" id="main">
-      <section class="store-hero section-shell" data-reveal>
-        <div>
-          <p class="eyebrow" data-i18n="storeHeroEyebrow">AquatechVision Store</p>
-          <h1 data-i18n-html="storeHeroTitle"><span>Quality equipment and certified safe chemicals</span><span>are available from us.</span></h1>
-        </div>
-        <div class="store-hero-feature" aria-label="AquatechVision expert selection">
-          <div class="store-feature-copy"><span data-i18n="expertSelection">Expert selection</span><strong data-catalog-total>100+</strong><small data-i18n="catalogItems">professional products</small></div>
-          <img src="assets/store/pump-kse-300.jpg" alt="Kripsol professional pool pump" width="520" height="420" decoding="async" />
-          <div class="store-feature-orbit"><span>20+</span><small data-i18n="yearsShort">years<br />of practice</small></div>
-        </div>
-      </section>
-
       <section class="store-shell section-shell" aria-label="Store catalog">
         <div class="catalog-heading">
           <div><p class="eyebrow" data-i18n="catalogEyebrow">Equipment catalog</p></div>
@@ -61,10 +49,10 @@
           <p id="categorySummary" aria-live="polite"></p>
           <div class="catalog-controls">
             <div class="custom-sort" data-custom-sort>
-              <button class="custom-sort-trigger" type="button" aria-expanded="false" aria-haspopup="listbox"><span><small data-i18n="sortLabel">Sort</small><strong data-sort-current>Price: low to high</strong></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 10 4 4 4-4" /></svg></button>
+              <button class="custom-sort-trigger" type="button" aria-expanded="false" aria-haspopup="listbox"><span><small data-i18n="sortLabel">Sort</small><strong data-sort-current>Price: high to low</strong></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 10 4 4 4-4" /></svg></button>
               <div class="custom-sort-menu" role="listbox" aria-label="Sort products">
-                <button class="active" type="button" role="option" aria-selected="true" data-sort-value="price-asc"><span data-i18n="sortPriceAsc">Price: low to high</span><i>01</i></button>
-                <button type="button" role="option" aria-selected="false" data-sort-value="price-desc"><span data-i18n="sortPriceDesc">Price: high to low</span><i>02</i></button>
+                <button class="active" type="button" role="option" aria-selected="true" data-sort-value="price-desc"><span data-i18n="sortPriceDesc">Price: high to low</span><i>01</i></button>
+                <button type="button" role="option" aria-selected="false" data-sort-value="price-asc"><span data-i18n="sortPriceAsc">Price: low to high</span><i>02</i></button>
                 <button type="button" role="option" aria-selected="false" data-sort-value="name"><span data-i18n="sortName">Name</span><i>03</i></button>
               </div>
             </div>
@@ -76,9 +64,9 @@
       </section>
 
       <section class="catalog-benefits section-shell" data-reveal>
-        <article><span class="benefit-icon"><svg class="ui-icon" aria-hidden="true"><use href="assets/icons.svg#shield-check" /></svg></span><div><strong data-i18n="warrantyTitle">Official warranty</strong><p data-i18n="warrantyText">On all equipment</p></div></article>
-        <article><span class="benefit-icon"><svg class="ui-icon" aria-hidden="true"><use href="assets/icons.svg#truck" /></svg></span><div><strong data-i18n="deliveryTitle">Fast delivery</strong><p data-i18n="deliveryText">Across Montenegro</p></div></article>
-        <article><span class="benefit-icon"><svg class="ui-icon" aria-hidden="true"><use href="assets/icons.svg#headset" /></svg></span><div><strong data-i18n="supportTitle">Expert support</strong><p data-i18n="supportText">Before and after purchase</p></div></article>
+        <article><span class="benefit-icon"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 19 6.2v5.2c0 4.5-2.7 7.7-7 9.6-4.3-1.9-7-5.1-7-9.6V6.2L12 3Z"></path><path d="m8.6 12 2.2 2.2 4.8-4.8"></path></svg></span><div><strong data-i18n="warrantyTitle">Official warranty</strong><p data-i18n="warrantyText">On all equipment</p></div></article>
+        <article><span class="benefit-icon"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h11v11H3zM14 10h3l4 4v3h-7z"></path><circle cx="7" cy="18" r="2"></circle><circle cx="18" cy="18" r="2"></circle></svg></span><div><strong data-i18n="deliveryTitle">Fast delivery</strong><p data-i18n="deliveryText">Across Montenegro</p></div></article>
+        <article><span class="benefit-icon"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13v-1a8 8 0 0 1 16 0v1M4 12.5h2.2v5H5.5A1.5 1.5 0 0 1 4 16v-3.5ZM20 12.5h-2.2v5H20v.5a2 2 0 0 1-2 2h-3M12.5 20h2"></path></svg></span><div><strong data-i18n="supportTitle">Expert support</strong><p data-i18n="supportText">Before and after purchase</p></div></article>
       </section>
 
       <section class="catalog-consult section-shell" data-reveal>
@@ -88,7 +76,7 @@
     </main>
 
     <footer class="footer footer-light">
-      <div class="footer-inner section-shell"><div class="footer-brand"><img src="assets/aquatechvision-logo-v2.png" alt="AquatechVision" /><p data-i18n="footerLine">Exceptional pools. Effortless ownership.</p></div><nav><a href="index.html#about" data-i18n="navAbout">About</a><a href="store.html" data-i18n="navStore">Store</a><a href="index.html#services" data-i18n="navServices">Services</a><a href="index.html#contact" data-i18n="contacts">Contacts</a></nav><div class="footer-social"><a href="https://www.facebook.com/profile.php?id=61556534633865" target="_blank" rel="noopener"><svg class="ui-icon" aria-hidden="true"><use href="assets/icons.svg#facebook" /></svg><span>Facebook</span><svg class="ui-icon social-arrow" aria-hidden="true"><use href="assets/icons.svg#arrow-up-right" /></svg></a><a href="https://www.instagram.com/poollife.mne/" target="_blank" rel="noopener"><svg class="ui-icon" aria-hidden="true"><use href="assets/icons.svg#instagram" /></svg><span>Instagram</span><svg class="ui-icon social-arrow" aria-hidden="true"><use href="assets/icons.svg#arrow-up-right" /></svg></a></div></div>
+<div class="footer-inner section-shell"><div class="footer-brand"><img src="assets/aquatechvision-logo-v2.png" alt="AquatechVision" /><p data-i18n="footerLine">Exceptional pools. Effortless ownership.</p></div><nav><a href="index.html#about" data-i18n="navAbout">About</a><a href="store.html" data-i18n="navStore">Store</a><a href="index.html#services" data-i18n="navServices">Services</a><a href="index.html#contact" data-i18n="contacts">Contacts</a></nav><div class="footer-social"><a href="https://www.facebook.com/profile.php?id=61556534633865" target="_blank" rel="noopener"><svg class="ui-icon" aria-hidden="true"><use href="assets/icons.svg#facebook" /></svg><span>Facebook</span><svg class="ui-icon social-arrow" aria-hidden="true"><use href="assets/icons.svg#arrow-up-right" /></svg></a><a href="https://www.instagram.com/aquatechvision/" target="_blank" rel="noopener"><svg class="ui-icon" aria-hidden="true"><use href="assets/icons.svg#instagram" /></svg><span>Instagram</span><svg class="ui-icon social-arrow" aria-hidden="true"><use href="assets/icons.svg#arrow-up-right" /></svg></a></div></div>
       <div class="footer-meta section-shell"><span>© <span data-current-year></span> AquatechVision</span><span>Montenegro · 42.418° N</span></div>
     </footer>
 

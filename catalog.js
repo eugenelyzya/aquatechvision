@@ -32,7 +32,7 @@ let activeCategory = requestedCategory === ALL_CATEGORY || orderedCatalog.some((
   ? requestedCategory
   : orderedCatalog[0]?.category;
 let searchQuery = "";
-let sortMode = "price-asc";
+let sortMode = "price-desc";
 const SORT_LABEL_KEYS = {
   "price-asc": "sortPriceAsc",
   "price-desc": "sortPriceDesc",
@@ -73,7 +73,7 @@ function currentLocale() {
 
 function productBrand(product) {
   const knownBrand = product.name.match(/Kripsol|Hayward|Blueocean|Filtreau|DAB|Gemas|Starmatrix|Chint/i)?.[0];
-  return knownBrand || "Pool Life Select";
+  return knownBrand || "Aquatech Vision Select";
 }
 
 function productCode(product) {
@@ -192,7 +192,7 @@ function renderProducts() {
 
   emptyState.hidden = entries.length > 0;
   gridRoot.hidden = entries.length === 0;
-  window.PoolLifeMotion?.refresh(gridRoot);
+  window.AquatechMotion?.refresh(gridRoot);
 }
 
 gridRoot?.addEventListener("error", (event) => {
