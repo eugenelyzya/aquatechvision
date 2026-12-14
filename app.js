@@ -1,17 +1,20 @@
 (() => {
-  function removePoolCheck() {
-    document.querySelectorAll('[data-framer-name="Pool Check"]').forEach((node) => {
-      const section = node.closest("section");
-      if (section) section.remove();
-    });
-  }
+  document.querySelectorAll('[data-framer-name="Navigation"]').forEach((navigation) => navigation.remove());
+  const aboutStatement = document.querySelector('#about [data-framer-name="Statement Text"] h2');
+  if (aboutStatement) aboutStatement.style.setProperty("font-size", "19.5px", "important");
 
-  removePoolCheck();
-  new MutationObserver(removePoolCheck).observe(document.documentElement, { childList: true, subtree: true });
+  const hero = document.querySelector('header[data-framer-name="Hero"]');
+  if (hero) {
+    const storeButton = document.createElement("a");
+    storeButton.className = "hero-store-button";
+    storeButton.href = "#services";
+    storeButton.textContent = "Equipment Store";
+    hero.append(storeButton);
+  }
 
   const header = document.createElement("header");
   header.className = "site-header";
-  header.innerHTML = '<a class="site-header__logo" href="#top" aria-label="AquatechVision home"><img src="assets/aquatechvision-logo.png" alt="AquatechVision"></a><nav class="site-header__nav" aria-label="Primary navigation"><a href="#top">Home</a><a href="#about">About Us</a><a href="#services">Services</a><a href="#contact">Contact</a></nav><a class="site-header__cta" href="#contact">Contact us</a><button class="site-header__menu" type="button" aria-expanded="false" aria-label="Open menu"><span></span><span></span></button>';
+  header.innerHTML = '<a class="site-header__logo" href="#top" aria-label="AquatechVision home"><img src="assets/aquatechvision-logo-v2.png" alt="AquatechVision"></a><nav class="site-header__nav" aria-label="Primary navigation"><a href="#top">Home</a><a href="#about">About Us</a><a href="#services">Services</a><a href="#contact">Contact</a></nav><a class="site-header__cta" href="#contact">Contact us</a><button class="site-header__menu" type="button" aria-expanded="false" aria-label="Open menu"><span></span><span></span></button>';
   document.body.prepend(header);
   document.body.id = "top";
 
