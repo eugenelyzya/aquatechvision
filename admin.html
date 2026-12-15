@@ -5,6 +5,13 @@
   <title>Aquatech Vision — Product administration</title>
   <link rel="icon" href="assets/aquatechvisiondrop.png" type="image/png">
   <link rel="stylesheet" href="admin.css">
+  <style>
+    .toolbar { justify-content: flex-start; }
+    .toolbar-search { flex: 0 1 320px; margin-left: 110px; }
+    .toolbar-search input { width: 100%; }
+    .toolbar-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    @media (max-width: 900px) { .toolbar-search { width: 100%; margin-left: 0; flex-basis: 100%; } }
+  </style>
 </head>
 <body>
   <main class="admin-shell">
@@ -17,16 +24,16 @@
     </section>
 
     <section class="workspace" id="workspace" hidden>
-      <div class="toolbar"><div><h2>Current products</h2><p id="productCount">0 products</p></div><div><button class="button secondary" id="importLegacy">Import current catalog</button><button class="button" id="addProduct">Add product</button></div></div>
+      <div class="toolbar"><div><h2>Current products</h2><p id="productCount">0 products</p></div><div class="toolbar-search"><input id="productSearch" type="search" placeholder="Search by product name" aria-label="Search products by name"></div><div class="toolbar-actions"><button class="button secondary" id="importLegacy">Import current catalog</button><button class="button" id="addProduct">Add product</button></div></div>
       <div class="admin-grid"><section class="product-table-wrap"><table><thead><tr><th>Image</th><th>Name</th><th>Category</th><th>Price</th><th>Availability</th><th></th></tr></thead><tbody id="productRows"></tbody></table><p id="emptyProducts" hidden>No products yet. Add one or import the current catalog.</p></section>
         <aside class="product-form" id="productFormPanel" hidden><div class="form-heading"><h2 id="formTitle">Add product</h2><button class="icon-button" id="closeForm" aria-label="Close">×</button></div>
           <form id="productForm"><input id="productId" type="hidden">
-            <label>Name (Montenegrin)<input id="name" required></label><label>Name (English)<input id="nameEn"></label>
-            <label>Category<input id="category" required placeholder="Pumps"></label><label>Price, EUR<input id="price" type="number" min="0" step="0.01" placeholder="Leave blank for price on request"></label>
+            <label>Name (Montenegrin) <em class="required-mark">Required</em><input id="name" required></label><label>Name (English)<input id="nameEn"></label>
+            <label>Category (English) <em class="required-mark">Required — used for grouping and search</em><input id="category" required placeholder="Pumps"></label><label>Price, EUR<input id="price" type="number" min="0" step="0.01" placeholder="Leave blank for price on request"></label>
             <label>Description (Montenegrin)<textarea id="description" rows="4"></textarea></label><label>Description (English)<textarea id="descriptionEn" rows="4"></textarea></label>
-            <label>Image URL<input id="imageUrl" type="url" placeholder="https://…"></label><label>or upload image<input id="imageFile" type="file" accept="image/*"></label><img class="image-preview" id="imagePreview" alt="Product preview" hidden>
+            <label>Image URL <span class="optional-mark">or upload a file below</span><input id="imageUrl" type="text" inputmode="url" placeholder="https://…"></label><label>Upload image <em class="required-mark">Required if URL is empty</em><input id="imageFile" type="file" accept="image/jpeg,image/png,image/webp,image/gif"></label><img class="image-preview" id="imagePreview" alt="Product preview" hidden>
             <div class="two-checks"><label class="check"><input id="inStock" type="checkbox" checked> In stock</label><label class="check"><input id="featured" type="checkbox"> Show on home page</label></div>
-            <label>Technical Data Sheet URL<input id="technicalDataSheet" type="url"></label><label>Technical Notice URL<input id="technicalNotice" type="url"></label><label>Product Parts URL<input id="productParts" type="url"></label>
+            <label>Technical Data Sheet URL <span class="optional-mark">Optional</span><input id="technicalDataSheet" type="url"></label><label>Technical Notice URL <span class="optional-mark">Optional</span><input id="technicalNotice" type="url"></label><label>Product Parts URL <span class="optional-mark">Optional</span><input id="productParts" type="url"></label>
             <div class="form-actions"><button class="button" type="submit">Save product</button><button class="button danger" type="button" id="deleteProduct" hidden>Delete product</button></div><p class="form-message" id="productMessage" role="status"></p>
           </form>
         </aside>

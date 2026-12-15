@@ -51,6 +51,7 @@ function escapeHtml(value) {
 
 function productUrl(product, category) {
   const query = new URLSearchParams({ category, product: product.name });
+  if (product.slug) query.set("slug", product.slug);
   return `product.html?${query.toString()}`;
 }
 
@@ -61,6 +62,13 @@ function formatPrice(product) {
 
 function productName(product) {
   return productMetaName(product, window.i18n.getCurrentLanguage());
+}
+
+function categoryName(category) {
+  if (category?.category === ALL_CATEGORY) return window.i18n.t("categoryAll");
+  if (window.i18n.getCurrentLanguage() === "en" && category?.label_en) return category.label_en;
+  if (window.i18n.getCurrentLanguage() === "me" && category?.label_me) return category.label_me;
+  return window.i18n.categoryLabel(category?.category || category);
 }
 
 function productThumb(product) {
@@ -106,7 +114,7 @@ function renderCategories() {
   const categories = [{ category: ALL_CATEGORY }, ...orderedCatalog];
   tabsRoot.innerHTML = categories.map((category) => {
     const isActive = category.category === activeCategory;
-    const label = category.category === ALL_CATEGORY ? window.i18n.t("categoryAll") : window.i18n.categoryLabel(category.category);
+    const label = categoryName(category);
     const count = category.category === ALL_CATEGORY
       ? catalogEntries.length
       : catalogEntries.filter((entry) => entry.category.category === category.category).length;
@@ -147,7 +155,7 @@ function visibleProducts() {
 
   if (query) {
     entries = entries.filter(({ product, category }) => {
-      const haystack = `${product.name} ${productName(product)} ${window.i18n.categoryLabel(category.category)} ${productBrand(product)}`;
+      const haystack = `${product.name} ${productName(product)} ${categoryName(category)} ${productBrand(product)}`;
       return haystack.toLocaleLowerCase(currentLocale()).includes(query);
     });
   }
@@ -159,7 +167,7 @@ function renderProducts() {
   const entries = visibleProducts();
   const activeLabel = activeCategory === ALL_CATEGORY
     ? window.i18n.t("categoryAll")
-    : window.i18n.categoryLabel(activeCategory);
+    : categoryName(orderedCatalog.find((category) => category.category === activeCategory));
 
   summaryRoot.textContent = searchQuery
     ? window.i18n.t("searchResultsAll", { count: entries.length })
@@ -167,7 +175,7 @@ function renderProducts() {
 
   gridRoot.innerHTML = entries.map(({ product, category }, index) => {
     const name = productName(product);
-    const label = window.i18n.categoryLabel(category.category);
+    const label = categoryName(category);
     const hasPrice = productMetaPrice(product) != null;
     const inStock = product.in_stock !== false;
     const image = productThumb(product);

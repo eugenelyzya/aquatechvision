@@ -1,96 +1,51 @@
 (() => {
-  const api = window.AquatechProducts;
-  const config = window.AQUATECH_SUPABASE || {};
   const $ = (selector) => document.querySelector(selector);
-  const authCard = $("#authCard"), workspace = $("#workspace"), setupNote = $("#setupNote"), rows = $("#productRows");
-  const panel = $("#productFormPanel"), form = $("#productForm"), message = $("#productMessage"), loginMessage = $("#loginMessage");
-  let session = JSON.parse(localStorage.getItem("aquatech-admin-session") || "null");
   let products = [];
+  let productSearch = "";
+  const message = (node, text, ok = false) => { node.textContent = text || ""; node.classList.toggle("success", ok); };
+  const slug = (value) => value.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
+  const show = (logged) => { $("#authCard").hidden = logged; $("#workspace").hidden = !logged; $("#signOut").hidden = !logged; $("#setupNote").hidden = true; };
+  const esc = (value) => String(value || "").replace(/[&<>'"]/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "'": "&#39;", '"': "&quot;" })[char]);
+  const price = (value) => value == null ? "On request" : `${Number(value).toLocaleString("en-GB")} EUR`;
 
-  const setMessage = (node, text, success = false) => { node.textContent = text || ""; node.classList.toggle("success", success); };
-  const authHeaders = (extra = {}) => ({ apikey: config.anonKey, Authorization: `Bearer ${session?.access_token || config.anonKey}`, ...extra });
-  const configured = api?.configured;
-
-  function formatPrice(price) { return price == null ? "On request" : `${Number(price).toLocaleString("en-GB")} EUR`; }
-  function escapeHtml(value) { return String(value || "").replace(/[&<>'"]/g, char => ({ "&":"&amp;","<":"&lt;",">":"&gt;","'":"&#39;","\"":"&quot;" })[char]); }
-  function showWorkspace(show) { authCard.hidden = show; workspace.hidden = !show; $("#signOut").hidden = !show; }
-
-  async function db(path, options = {}) {
-    const response = await fetch(`${config.url}${path}`, { ...options, headers: authHeaders(options.headers) });
-    if (!response.ok) throw new Error((await response.text()) || "Request failed");
-    return response.status === 204 ? null : response.json();
+  async function responseBody(response) { const text = await response.text(); if (!text) return null; try { return JSON.parse(text); } catch { return { error: text }; } }
+  async function request(url, options = {}) { const response = await fetch(url, { headers: { "Content-Type": "application/json", ...(options.headers || {}) }, ...options }); const body = await responseBody(response); if (!response.ok) throw new Error(body?.error || "Request failed"); return body; }
+  function filteredProducts() { const query = productSearch.trim().toLocaleLowerCase(); return query ? products.filter((product) => `${product.name || ""} ${product.name_en || ""}`.toLocaleLowerCase().includes(query)) : products; }
+  function renderProducts() {
+    const visibleProducts = filteredProducts();
+    $("#productCount").textContent = productSearch.trim() ? `${visibleProducts.length} of ${products.length} products` : `${products.length} products`;
+    $("#emptyProducts").hidden = !!visibleProducts.length;
+    $("#emptyProducts").textContent = productSearch.trim() ? "No products match this search." : "No products yet. Add one or import the current catalog.";
+    $("#productRows").innerHTML = visibleProducts.map((product) => `<tr><td><img src="${esc(product.image_url)}" alt=""></td><td><strong>${esc(product.name)}</strong><br><small>${esc(product.name_en)}</small></td><td>${esc(product.category)}<br><small>${esc(product.category_me || product.category)}</small></td><td>${price(product.price)}</td><td>${product.in_stock ? "In stock" : "Out of stock"}</td><td><span class="row-actions"><button class="button secondary" data-edit="${product.id}">Edit</button><button class="button danger" data-delete="${product.id}">Delete</button></span></td></tr>`).join("");
   }
-
-  async function loadProducts() {
-    products = await db("/rest/v1/products?select=*&order=created_at.desc");
-    $("#productCount").textContent = `${products.length} product${products.length === 1 ? "" : "s"}`;
-    $("#emptyProducts").hidden = products.length > 0;
-    rows.innerHTML = products.map(product => `<tr><td><img src="${escapeHtml(product.image_url)}" alt=""></td><td><strong>${escapeHtml(product.name)}</strong><br><small>${escapeHtml(product.name_en || "")}</small></td><td>${escapeHtml(product.category)}</td><td>${formatPrice(product.price)}</td><td><span class="status ${product.in_stock ? "" : "out"}">${product.in_stock ? "In stock" : "Out of stock"}</span></td><td><div class="row-actions"><button class="button secondary" data-edit="${product.id}">Edit</button></div></td></tr>`).join("");
+  async function load() { products = await request("/api/products"); renderProducts(); }
+  function open(product) {
+    $("#productFormPanel").hidden = false; $("#productForm").reset(); $("#productId").value = product?.id || ""; $("#formTitle").textContent = product ? "Edit product" : "Add product"; $("#deleteProduct").hidden = !product;
+    $("#name").value = product?.name || ""; $("#nameEn").value = product?.name_en || ""; $("#category").value = product?.category || ""; $("#price").value = product?.price ?? ""; $("#description").value = product?.description || ""; $("#descriptionEn").value = product?.description_en || ""; $("#imageUrl").value = product?.image_url || ""; $("#inStock").checked = product?.in_stock ?? true; $("#featured").checked = product?.featured ?? false; $("#technicalDataSheet").value = product?.technical_data_sheet_url || ""; $("#technicalNotice").value = product?.technical_notice_url || ""; $("#productParts").value = product?.product_parts_url || "";
   }
-
-  function openForm(product = null) {
-    panel.hidden = false; form.reset(); setMessage(message, "");
-    $("#formTitle").textContent = product ? "Edit product" : "Add product";
-    $("#deleteProduct").hidden = !product;
-    $("#productId").value = product?.id || "";
-    $("#name").value = product?.name || ""; $("#nameEn").value = product?.name_en || ""; $("#category").value = product?.category || "";
-    $("#price").value = product?.price ?? ""; $("#description").value = product?.description || ""; $("#descriptionEn").value = product?.description_en || "";
-    $("#imageUrl").value = product?.image_url || ""; $("#inStock").checked = product?.in_stock ?? true; $("#featured").checked = product?.featured ?? false;
-    $("#technicalDataSheet").value = product?.technical_data_sheet_url || ""; $("#technicalNotice").value = product?.technical_notice_url || ""; $("#productParts").value = product?.product_parts_url || "";
-    preview(product?.image_url || "");
-    panel.scrollIntoView({ behavior: "smooth", block: "start" });
+  async function removeProduct(id) {
+    const product = products.find((item) => String(item.id) === String(id));
+    if (!product || !confirm(`Delete “${product.name}”? This cannot be undone.`)) return;
+    try { await request(`/api/products/${id}`, { method: "DELETE" }); if ($("#productId").value === String(id)) $("#productFormPanel").hidden = true; await load(); } catch (error) { message($("#productMessage"), error.message); }
   }
-  function preview(url) { const image = $("#imagePreview"); image.hidden = !url; if (url) image.src = url; }
-  function formValue() { return {
-    name: $("#name").value.trim(), name_en: $("#nameEn").value.trim() || null, category: $("#category").value.trim(),
-    price: $("#price").value === "" ? null : Number($("#price").value), description: $("#description").value.trim(), description_en: $("#descriptionEn").value.trim(),
-    image_url: $("#imageUrl").value.trim(), in_stock: $("#inStock").checked, featured: $("#featured").checked,
-    technical_data_sheet_url: $("#technicalDataSheet").value.trim() || null, technical_notice_url: $("#technicalNotice").value.trim() || null, product_parts_url: $("#productParts").value.trim() || null,
-    updated_at: new Date().toISOString()
-  }; }
-  async function uploadImage(file) {
-    if (!file) return $("#imageUrl").value.trim();
-    const cleanName = `${Date.now()}-${file.name.toLowerCase().replace(/[^a-z0-9.]+/g, "-")}`;
-    const response = await fetch(`${config.url}/storage/v1/object/product-images/${cleanName}`, { method: "POST", headers: authHeaders({ "Content-Type": file.type, "x-upsert": "false" }), body: file });
-    if (!response.ok) throw new Error("Image upload failed");
-    return `${config.url}/storage/v1/object/public/product-images/${cleanName}`;
-  }
-
-  $("#loginForm").addEventListener("submit", async event => {
-    event.preventDefault(); if (!configured) return;
-    setMessage(loginMessage, "Signing in…", true);
+  $("#loginForm").addEventListener("submit", async (event) => { event.preventDefault(); try { await request("/api/auth/login", { method: "POST", body: JSON.stringify({ email: $("#email").value, password: $("#password").value }) }); show(true); await load(); } catch (error) { message($("#loginMessage"), error.message); } });
+  $("#signOut").onclick = async () => { await request("/api/auth/logout", { method: "POST" }); show(false); };
+  $("#addProduct").onclick = () => open();
+  $("#closeForm").onclick = () => { $("#productFormPanel").hidden = true; };
+  $("#productSearch").addEventListener("input", (event) => { productSearch = event.target.value; renderProducts(); });
+  $("#productRows").onclick = (event) => { const editId = event.target.closest("[data-edit]")?.dataset.edit; const deleteId = event.target.closest("[data-delete]")?.dataset.delete; if (editId) open(products.find((product) => String(product.id) === editId)); if (deleteId) removeProduct(deleteId); };
+  $("#productForm").addEventListener("submit", async (event) => {
+    event.preventDefault(); const id = $("#productId").value;
+    const existingProduct = products.find((product) => String(product.id) === String(id));
+    const item = { name_me: $("#name").value.trim(), name_en: $("#nameEn").value.trim(), slug: existingProduct?.slug || slug($("#nameEn").value || $("#name").value), category: $("#category").value.trim(), price: $("#price").value ? Number($("#price").value) : null, description_me: $("#description").value, description_en: $("#descriptionEn").value, image_url: $("#imageUrl").value.trim(), in_stock: $("#inStock").checked ? 1 : 0, featured: $("#featured").checked ? 1 : 0, currency: "EUR", technical_data_sheet_url: $("#technicalDataSheet").value || null, technical_notice_url: $("#technicalNotice").value || null, product_parts_url: $("#productParts").value || null };
     try {
-      const response = await fetch(`${config.url}/auth/v1/token?grant_type=password`, { method: "POST", headers: { apikey: config.anonKey, "Content-Type": "application/json" }, body: JSON.stringify({ email: $("#email").value, password: $("#password").value }) });
-      if (!response.ok) throw new Error("Incorrect email or password");
-      session = await response.json(); localStorage.setItem("aquatech-admin-session", JSON.stringify(session)); showWorkspace(true); await loadProducts();
-    } catch (error) { setMessage(loginMessage, error.message); }
+      const file = $("#imageFile").files[0];
+      if (file) { const data = new FormData(); data.append("image", file); const upload = await fetch("/api/upload", { method: "POST", body: data }); const uploadBody = await responseBody(upload); if (!upload.ok) throw new Error(uploadBody?.error || "Image upload failed"); if (!uploadBody?.url) throw new Error("Image upload did not return a file URL."); item.image_url = uploadBody.url; }
+      if (!item.image_url) throw new Error("Provide an image URL or upload an image.");
+      await request(id ? `/api/products/${id}` : "/api/products", { method: id ? "PATCH" : "POST", body: JSON.stringify(item) }); await load(); open(); message($("#productMessage"), "Product saved.", true);
+    } catch (error) { message($("#productMessage"), error.message); }
   });
-  $("#signOut").addEventListener("click", () => { localStorage.removeItem("aquatech-admin-session"); session = null; showWorkspace(false); });
-  $("#addProduct").addEventListener("click", () => openForm());
-  $("#closeForm").addEventListener("click", () => { panel.hidden = true; });
-  rows.addEventListener("click", event => { const button = event.target.closest("[data-edit]"); if (button) openForm(products.find(item => item.id === button.dataset.edit)); });
-  $("#imageUrl").addEventListener("input", event => preview(event.target.value));
-  $("#imageFile").addEventListener("change", event => { const [file] = event.target.files; if (file) preview(URL.createObjectURL(file)); });
-  form.addEventListener("submit", async event => {
-    event.preventDefault(); setMessage(message, "Saving…", true);
-    try {
-      const payload = formValue(); payload.image_url = await uploadImage($("#imageFile").files[0]);
-      if (!payload.image_url) throw new Error("Add an image URL or upload an image.");
-      const id = $("#productId").value;
-      await db(`/rest/v1/products${id ? `?id=eq.${encodeURIComponent(id)}` : ""}`, { method: id ? "PATCH" : "POST", headers: { "Content-Type": "application/json", Prefer: "return=minimal" }, body: JSON.stringify(payload) });
-      api.clearCache(); await loadProducts(); openForm(id ? products.find(item => item.id === id) : null); setMessage(message, "Product saved.", true);
-    } catch (error) { setMessage(message, error.message); }
-  });
-  $("#deleteProduct").addEventListener("click", async () => {
-    const id = $("#productId").value; if (!id || !confirm("Delete this product permanently?")) return;
-    try { await db(`/rest/v1/products?id=eq.${encodeURIComponent(id)}`, { method: "DELETE" }); api.clearCache(); panel.hidden = true; await loadProducts(); } catch (error) { setMessage(message, error.message); }
-  });
-  $("#importLegacy").addEventListener("click", async () => {
-    if (!confirm("Import the current static catalog into the database? Existing database products will remain.")) return;
-    const legacySource = typeof STORE_CATALOG !== "undefined" ? STORE_CATALOG : [];
-    const legacy = legacySource.flatMap(group => group.products.map(product => ({ name: product.name, name_en: product.name_en || null, category: group.category, price: product.price ?? null, image_url: product.image, description: typeof product.description === "string" ? product.description : product.description?.me || "", description_en: product.description?.en || "", in_stock: true, featured: false, technical_data_sheet_url: product.documents?.technicalDataSheet || null, technical_notice_url: product.documents?.technicalNotice || null, product_parts_url: product.documents?.productParts || null })));
-    try { await db("/rest/v1/products", { method: "POST", headers: { "Content-Type": "application/json", Prefer: "return=minimal" }, body: JSON.stringify(legacy) }); api.clearCache(); await loadProducts(); alert(`${legacy.length} products imported.`); } catch (error) { alert(`Import failed: ${error.message}`); }
-  });
-  if (!configured) { setupNote.hidden = false; $("#loginForm button").disabled = true; setMessage(loginMessage, "Supabase has not been configured."); }
-  else if (session?.access_token) { showWorkspace(true); loadProducts().catch(() => { localStorage.removeItem("aquatech-admin-session"); showWorkspace(false); }); }
+  $("#deleteProduct").onclick = () => removeProduct($("#productId").value);
+  $("#importLegacy").hidden = true;
+  request("/api/auth/me").then(() => { show(true); load(); }).catch(() => show(false));
 })();

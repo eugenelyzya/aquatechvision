@@ -286,35 +286,40 @@
     }
   });
 
-  if (!isCatalogPage && typeof STORE_CATALOG !== "undefined") {
-    const productGrid = document.querySelector(".equipment-preview__grid");
-    if (productGrid) {
-      const picks = [93, 1, 8, 16, 25, 33, 42, 101, 108, 49, 57, 63, 71, 77, 85, 110];
-      const products = STORE_CATALOG.flatMap((category) => category.products.map((product) => ({ product, category: category.category })));
-      productGrid.innerHTML = picks.map((index) => products[index % products.length]).map(({ product, category }, index) => {
-        const price = typeof productMetaPrice === "function" ? productMetaPrice(product) : product.price;
-        const query = new URLSearchParams({ category, product: product.name });
-        return `<a class="equipment-card" href="product.html?${query}"><span class="equipment-card__badge">In stock</span><img loading="lazy" decoding="async" src="${product.image}" alt="${product.name}"><div><small>${category}</small><h3>${product.name}</h3><strong>${price == null ? "Price on request" : `${price} EUR`}</strong><i>↗</i></div></a>`;
-      }).join("");
-    }
-  }
-
   // The home-page selection follows the same product database as the store.
-  // When the database is configured, only items marked "featured" are shown.
-  window.addEventListener("aquatechproductschange", (event) => {
-    if (isCatalogPage) return;
+  // Featured items have priority; remaining slots use random pumps.
+  let homeCatalog = null;
+  const escapeHomeProduct = (value) => String(value ?? "").replace(/[&<>'"]/g, (character) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "'": "&#39;", '"': "&quot;" })[character]);
+  function renderHomeProducts(catalog) {
     const productGrid = document.querySelector(".equipment-preview__grid");
-    const allProducts = event.detail.catalog.flatMap((category) => category.products.map((product) => ({ product, category: category.category })));
+    const previewSection = productGrid?.closest(".equipment-preview");
+    const allProducts = catalog.flatMap((category) => category.products.map((product) => ({ product, category })));
     const picks = allProducts.filter(({ product }) => product.featured);
-    const selected = (picks.length ? picks : allProducts).slice(0, 16);
-    if (!productGrid || !selected.length) return;
+    const featuredIds = new Set(picks.map(({ product }) => product.id || product.slug || product.name));
+    const pumpFallback = allProducts
+      .filter(({ product, category }) => category.category === "Pumps" && !featuredIds.has(product.id || product.slug || product.name))
+      .sort(() => Math.random() - 0.5);
+    const selected = [...picks, ...pumpFallback].slice(0, 16);
+    if (!productGrid) return;
+    previewSection?.removeAttribute("hidden");
+    if (!selected.length) return;
+    const english = window.i18n?.getCurrentLanguage?.() === "en";
     productGrid.innerHTML = selected.map(({ product, category }) => {
       const price = typeof productMetaPrice === "function" ? productMetaPrice(product) : product.price;
-      const query = new URLSearchParams({ category, product: product.name });
-      const stock = product.in_stock === false ? "On request" : "In stock";
-      return `<a class="equipment-card" href="product.html?${query}"><span class="equipment-card__badge">${stock}</span><img loading="lazy" decoding="async" src="${product.image}" alt="${product.name}"><div><small>${category}</small><h3>${product.name}</h3><strong>${price == null ? "Price on request" : `${price} EUR`}</strong><i>↗</i></div></a>`;
+      const name = english ? (product.name_en || product.name) : product.name;
+      const categoryLabel = english ? (category.label_en || category.category) : (category.label_me || category.category);
+      const query = new URLSearchParams({ category: category.category, product: product.name });
+      if (product.slug) query.set("slug", product.slug);
+      const stock = product.in_stock === false ? (english ? "On request" : "Na upit") : (english ? "In stock" : "Na stanju");
+      return `<a class="equipment-card" href="product.html?${query}"><span class="equipment-card__badge">${escapeHomeProduct(stock)}</span><img loading="lazy" decoding="async" src="${escapeHomeProduct(product.image)}" alt="${escapeHomeProduct(name)}"><div><small>${escapeHomeProduct(categoryLabel)}</small><h3>${escapeHomeProduct(name)}</h3><strong>${price == null ? (english ? "Price on request" : "Cijena na upit") : `${price} EUR`}</strong><i>↗</i></div></a>`;
     }).join("");
+  }
+  window.addEventListener("aquatechproductschange", (event) => {
+    if (isCatalogPage) return;
+    homeCatalog = event.detail.catalog;
+    renderHomeProducts(homeCatalog);
   });
+  window.addEventListener("languagechange", () => { if (!isCatalogPage && homeCatalog) renderHomeProducts(homeCatalog); });
 
   document.querySelectorAll('[data-av-name="Newsletter"]').forEach((element) => element.remove());
   document.querySelectorAll('[data-av-name="Quick Links"]').forEach((element) => {

@@ -677,7 +677,8 @@ function t(key, replacements = {}) {
 
 function categoryLabel(category) {
   const key = `category${category}`;
-  return t(key);
+  const dictionary = TRANSLATIONS[getCurrentLanguage()];
+  return dictionary[key] || TRANSLATIONS[DEFAULT_LANGUAGE][key] || category;
 }
 
 function applyTranslations() {

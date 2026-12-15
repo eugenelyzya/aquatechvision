@@ -2,10 +2,10 @@ const productRoot = document.querySelector("#productPage");
 const params = new URLSearchParams(window.location.search);
 const categoryName = params.get("category");
 const productName = params.get("product");
-const catalogSource = window.AquatechProducts?.getCatalog?.() || STORE_CATALOG;
-const catalogLoadedFromDatabase = catalogSource !== STORE_CATALOG;
-const category = catalogSource.find((item) => item.category === categoryName);
-const product = category?.products.find((item) => item.name === productName);
+const productSlug = params.get("slug");
+let catalogSource = window.AquatechProducts?.getCatalog?.() || STORE_CATALOG;
+let category = catalogSource.find((item) => item.category === categoryName);
+let product = category?.products.find((item) => item.slug === productSlug || item.name === productName);
 
 if (!productRoot) throw new Error("Product page root was not found.");
 
@@ -28,6 +28,12 @@ function displayProductDescription(item) {
   return item.description[window.i18n.getCurrentLanguage()] || item.description.en || window.i18n.t("productDefaultDescription");
 }
 
+function displayCategoryName(item) {
+  if (window.i18n.getCurrentLanguage() === "en" && item?.label_en) return item.label_en;
+  if (window.i18n.getCurrentLanguage() === "me" && item?.label_me) return item.label_me;
+  return window.i18n.categoryLabel(item?.category || "");
+}
+
 function icon(name, className = "ui-icon") {
   return `<svg class="${className}" aria-hidden="true"><use href="assets/icons.svg#${name}" /></svg>`;
 }
@@ -48,7 +54,7 @@ function renderProduct() {
 
   const name = displayProductName(product);
   const description = displayProductDescription(product);
-  const categoryLabel = window.i18n.categoryLabel(category.category);
+  const categoryLabel = displayCategoryName(category);
   document.title = `${name} | Aquatech Vision`;
   productRoot.innerHTML = `
     <nav class="product-breadcrumb" aria-label="Breadcrumb"><a href="store.html">${escapeHtml(window.i18n.t("navStore"))}</a><span>/</span><a href="store.html?category=${encodeURIComponent(category.category)}">${escapeHtml(categoryLabel)}</a><span>/</span><span aria-current="page">${escapeHtml(name)}</span></nav>
@@ -74,7 +80,10 @@ window.AquatechMotion?.refresh(productRoot);
 }
 
 window.addEventListener("languagechange", renderProduct);
-window.addEventListener("aquatechproductschange", () => {
-  if (!catalogLoadedFromDatabase) window.location.reload();
+window.addEventListener("aquatechproductschange", (event) => {
+  catalogSource = event.detail.catalog;
+  category = catalogSource.find((item) => item.category === categoryName);
+  product = category?.products.find((item) => item.slug === productSlug || item.name === productName);
+  renderProduct();
 });
 renderProduct();
