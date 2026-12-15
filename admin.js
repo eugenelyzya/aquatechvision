@@ -4,7 +4,8 @@
   let productSearch = "";
   const message = (node, text, ok = false) => { node.textContent = text || ""; node.classList.toggle("success", ok); };
   const slug = (value) => value.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
-  const show = (logged) => { $("#authCard").hidden = logged; $("#workspace").hidden = !logged; $("#signOut").hidden = !logged; $("#setupNote").hidden = true; };
+  const selectView = (view) => { $("#productWorkspace").hidden = view !== "products"; $("#reviewsAdmin").hidden = view !== "reviews"; $("#adminSwitcher").querySelectorAll("[data-admin-view]").forEach((button) => button.classList.toggle("active", button.dataset.adminView === view)); if (view !== "products") { $("#productFormPanel").hidden = true; $("#productFormPanel").classList.remove("is-floating"); } };
+  const show = (logged) => { $("#authCard").hidden = logged; $("#workspace").hidden = !logged; $("#signOut").hidden = !logged; $("#adminSwitcher").hidden = !logged; $("#setupNote").hidden = true; if (logged) selectView("products"); };
   const esc = (value) => String(value || "").replace(/[&<>'"]/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "'": "&#39;", '"': "&quot;" })[char]);
   const price = (value) => value == null ? "On request" : `${Number(value).toLocaleString("en-GB")} EUR`;
 
@@ -20,7 +21,7 @@
   }
   async function load() { products = await request("/api/products"); renderProducts(); }
   function open(product) {
-    $("#productFormPanel").hidden = false; $("#productForm").reset(); $("#productId").value = product?.id || ""; $("#formTitle").textContent = product ? "Edit product" : "Add product"; $("#deleteProduct").hidden = !product;
+    $("#productFormPanel").hidden = false; $("#productFormPanel").classList.add("is-floating"); $("#productForm").reset(); $("#productId").value = product?.id || ""; $("#formTitle").textContent = product ? "Edit product" : "Add product"; $("#deleteProduct").hidden = !product;
     $("#name").value = product?.name || ""; $("#nameEn").value = product?.name_en || ""; $("#category").value = product?.category || ""; $("#price").value = product?.price ?? ""; $("#description").value = product?.description || ""; $("#descriptionEn").value = product?.description_en || ""; $("#imageUrl").value = product?.image_url || ""; $("#inStock").checked = product?.in_stock ?? true; $("#featured").checked = product?.featured ?? false; $("#technicalDataSheet").value = product?.technical_data_sheet_url || ""; $("#technicalNotice").value = product?.technical_notice_url || ""; $("#productParts").value = product?.product_parts_url || "";
   }
   async function removeProduct(id) {
@@ -30,8 +31,9 @@
   }
   $("#loginForm").addEventListener("submit", async (event) => { event.preventDefault(); try { await request("/api/auth/login", { method: "POST", body: JSON.stringify({ email: $("#email").value, password: $("#password").value }) }); show(true); await load(); } catch (error) { message($("#loginMessage"), error.message); } });
   $("#signOut").onclick = async () => { await request("/api/auth/logout", { method: "POST" }); show(false); };
+  $("#adminSwitcher").onclick = (event) => { const button = event.target.closest("[data-admin-view]"); if (button) selectView(button.dataset.adminView); };
   $("#addProduct").onclick = () => open();
-  $("#closeForm").onclick = () => { $("#productFormPanel").hidden = true; };
+  $("#closeForm").onclick = () => { $("#productFormPanel").hidden = true; $("#productFormPanel").classList.remove("is-floating"); };
   $("#productSearch").addEventListener("input", (event) => { productSearch = event.target.value; renderProducts(); });
   $("#productRows").onclick = (event) => { const editId = event.target.closest("[data-edit]")?.dataset.edit; const deleteId = event.target.closest("[data-delete]")?.dataset.delete; if (editId) open(products.find((product) => String(product.id) === editId)); if (deleteId) removeProduct(deleteId); };
   $("#productForm").addEventListener("submit", async (event) => {
@@ -42,7 +44,7 @@
       const file = $("#imageFile").files[0];
       if (file) { const data = new FormData(); data.append("image", file); const upload = await fetch("/api/upload", { method: "POST", body: data }); const uploadBody = await responseBody(upload); if (!upload.ok) throw new Error(uploadBody?.error || "Image upload failed"); if (!uploadBody?.url) throw new Error("Image upload did not return a file URL."); item.image_url = uploadBody.url; }
       if (!item.image_url) throw new Error("Provide an image URL or upload an image.");
-      await request(id ? `/api/products/${id}` : "/api/products", { method: id ? "PATCH" : "POST", body: JSON.stringify(item) }); await load(); open(); message($("#productMessage"), "Product saved.", true);
+      const saved = await request(id ? `/api/products/${id}` : "/api/products", { method: id ? "PATCH" : "POST", body: JSON.stringify(item) }); await load(); open(saved); const savedMessage = $("#productMessage"); message(savedMessage, "Product saved.", true); savedMessage.classList.remove("is-saved"); requestAnimationFrame(() => savedMessage.classList.add("is-saved")); setTimeout(() => savedMessage.classList.remove("is-saved"), 1000);
     } catch (error) { message($("#productMessage"), error.message); }
   });
   $("#deleteProduct").onclick = () => removeProduct($("#productId").value);

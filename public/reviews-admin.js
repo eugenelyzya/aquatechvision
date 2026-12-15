@@ -1,0 +1,16 @@
+(() => {
+  const $ = (s) => document.querySelector(s); let reviews=[];
+  const esc=(v)=>String(v||"").replace(/[&<>'"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","'":"&#39;",'"':"&quot;"})[c]);
+  async function body(r){const t=await r.text();try{return t?JSON.parse(t):null}catch{return {error:t}}}
+  async function api(url,opt={}){const r=await fetch(url,{headers:{"Content-Type":"application/json",...(opt.headers||{})},...opt});const data=await body(r);if(!r.ok)throw new Error(data?.error||"Request failed");return data}
+  function render(){ $("#reviewCount").textContent=`${reviews.length} reviews`; $("#reviewRows").innerHTML=reviews.map(r=>`<tr><td><img src="${esc(r.image_url)}" alt=""></td><td><strong>${esc(r.name)}</strong></td><td>${esc(r.role_me)}<br><small>${esc(r.role_en)}</small></td><td>${r.sort_order}</td><td>${r.published?"Yes":"No"}</td><td><span class="row-actions"><button class="button secondary" data-review-edit="${r.id}">Edit</button><button class="button danger" data-review-delete="${r.id}">Delete</button></span></td></tr>`).join(""); }
+  async function load(){reviews=await api("/api/reviews/admin");render()}
+  function open(r){$("#reviewForm").hidden=false;$("#reviewForm").reset();$("#reviewId").value=r?.id||"";$("#reviewFormTitle").textContent=r?"Edit review":"Add review";$("#reviewName").value=r?.name||"";$("#reviewImageUrl").value=r?.image_url||"";$("#reviewRoleMe").value=r?.role_me||"";$("#reviewRoleEn").value=r?.role_en||"";$("#reviewQuoteMe").value=r?.quote_me||"";$("#reviewQuoteEn").value=r?.quote_en||"";$("#reviewOrder").value=r?.sort_order??0;$("#reviewPublished").checked=r?.published??true;$("#deleteReview").hidden=!r;}
+  async function remove(id){if(!confirm("Delete this review?"))return;await api(`/api/reviews/${id}`,{method:"DELETE"});$("#reviewForm").hidden=true;await load()}
+  async function activate(){try{await api("/api/auth/me");await load()}catch{}}
+  $("#addReview").onclick=()=>open();$("#closeReview").onclick=()=>$("#reviewForm").hidden=true;
+  $("#reviewRows").onclick=e=>{const edit=e.target.closest("[data-review-edit]")?.dataset.reviewEdit;const del=e.target.closest("[data-review-delete]")?.dataset.reviewDelete;if(edit)open(reviews.find(r=>String(r.id)===edit));if(del)remove(del)};
+  $("#deleteReview").onclick=()=>remove($("#reviewId").value);
+  $("#reviewForm").addEventListener("submit",async e=>{e.preventDefault();const id=$("#reviewId").value;const item={name:$("#reviewName").value.trim(),image_url:$("#reviewImageUrl").value.trim(),role_me:$("#reviewRoleMe").value,role_en:$("#reviewRoleEn").value,quote_me:$("#reviewQuoteMe").value,quote_en:$("#reviewQuoteEn").value,sort_order:Number($("#reviewOrder").value)||0,published:$("#reviewPublished").checked?1:0};try{const file=$("#reviewImageFile").files[0];if(file){const f=new FormData();f.append("image",file);const u=await fetch("/api/upload",{method:"POST",body:f});const d=await body(u);if(!u.ok)throw new Error(d?.error||"Image upload failed");item.image_url=d.url}const saved=await api(id?`/api/reviews/${id}`:"/api/reviews",{method:id?"PATCH":"POST",body:JSON.stringify(item)});await load();open(saved);$("#reviewMessage").textContent="Review saved."}catch(err){$("#reviewMessage").textContent=err.message}});
+  document.querySelector("#loginForm")?.addEventListener("submit",()=>setTimeout(activate,500)); activate();
+})();

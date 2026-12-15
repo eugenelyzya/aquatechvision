@@ -117,7 +117,7 @@
     });
   });
 
-  const reviews = [
+  let reviews = [
     {
       quote: "Aquatech Vision helped us select the right equipment and explained every detail clearly. Our pool now runs quietly and efficiently.",
       name: "Ryan Mitchell",
@@ -155,18 +155,36 @@
       const avatar = review.querySelector('[data-av-name="Avatar"] img');
       const name = review.querySelector('[data-av-name="Author"] [data-av-name="Name"] p');
       const role = review.querySelector('[data-av-name="Author"] [data-av-name="Role"] p');
-      if (quote) quote.textContent = current.quote;
+      const thumbnails = review.querySelector('[data-av-name="Thumbnails"]');
+      const english = window.i18n?.getCurrentLanguage?.() === "en";
+      if (quote) quote.textContent = english ? (current.quote_en || current.quote) : (current.quote_me || current.quote);
       if (avatar) { avatar.src = current.image; avatar.alt = current.name; }
       if (name) name.textContent = current.name;
-      if (role) role.textContent = current.role;
+      if (role) role.textContent = english ? (current.role_en || current.role) : (current.role_me || current.role);
+      if (thumbnails) {
+        const slots = [...thumbnails.querySelectorAll("button")];
+        slots.forEach((button, slot) => {
+          const targetIndex = (reviewIndex + slot + 1) % reviews.length;
+          const item = reviews.length > 1 ? reviews[targetIndex] : null;
+          button.hidden = !item || slot >= 4 || slot >= reviews.length - 1;
+          if (!item) return;
+          const image = button.querySelector("img");
+          if (image) { image.src = item.image; image.alt = item.name; }
+          button.style.opacity = "1.45";
+          button.onclick = () => { reviewIndex = targetIndex; renderReview(); };
+        });
+      }
       review.classList.remove("av-review-changing");
       void review.offsetWidth;
       review.classList.add("av-review-changing");
     };
     previous.addEventListener("click", () => { reviewIndex = (reviewIndex + reviews.length - 1) % reviews.length; renderReview(); });
     next.addEventListener("click", () => { reviewIndex = (reviewIndex + 1) % reviews.length; renderReview(); });
+    window.addEventListener("reviewschange", () => { reviewIndex = 0; renderReview(); });
+    window.addEventListener("languagechange", renderReview);
     renderReview();
   });
+  fetch("/api/reviews").then((response) => response.ok ? response.json() : []).then((items) => { if (items.length) { reviews = items.map((item) => ({ ...item, image: item.image_url })); window.dispatchEvent(new Event("reviewschange")); } }).catch(() => {});
 
   const hero = document.querySelector('header[data-av-name="Hero"]');
   if (hero) {
