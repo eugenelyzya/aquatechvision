@@ -1,4 +1,19 @@
 (() => {
+  const routeLocale = window.location.pathname.match(/^\/(me|en)(?:\/|$)/)?.[1];
+  const localizedHref = (path = "/") => {
+    if (!routeLocale) return path === "/" ? "index.html" : path === "/store" ? "store.html" : path;
+    return path === "/" ? `/${routeLocale}` : `/${routeLocale}${path}`;
+  };
+  const articleRoutes = {
+    "how-often-should-you-clean-your-pool.html": "/articles/how-often-should-you-clean-your-pool",
+    "beginners-guide-to-pool-water-chemistry.html": "/articles/beginners-guide-to-pool-water-chemistry",
+    "basics-of-pool-water-balance.html": "/articles/basics-of-pool-water-balance",
+    "spring-pool-opening-checklist.html": "/articles/spring-pool-opening-checklist"
+  };
+  if (routeLocale) document.querySelectorAll("a[href]").forEach((link) => {
+    const href = link.getAttribute("href");
+    if (href && articleRoutes[href]) link.setAttribute("href", localizedHref(articleRoutes[href]));
+  });
   const tabIcon = "assets/aquatechvisiondrop.png";
   const favicon = document.querySelector('link[rel~="icon"]') || document.head.appendChild(document.createElement("link"));
   favicon.rel = "icon";
@@ -202,7 +217,7 @@
 
     const storeButton = document.createElement("a");
     storeButton.className = "hero-store-button";
-    storeButton.href = "store.html";
+    storeButton.href = localizedHref("/store");
     storeButton.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h16l-1 11H5L4 9Z"></path><path d="M8 9V6a4 4 0 0 1 8 0v3"></path></svg><span>STORE</span>';
     hero.append(storeButton);
   }
@@ -213,9 +228,11 @@
   const languageSwitch = `<div class="site-header__languages" data-i18n-aria-label="languageSelector" aria-label="Choose language"><button type="button" data-lang="me" aria-pressed="false">ME</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div>`;
   const header = document.createElement("header");
   header.className = "site-header";
+  const homeHref = localizedHref("/");
+  const storeHref = localizedHref("/store");
   header.innerHTML = isInnerPage
-    ? `<a class="site-header__logo" href="index.html" aria-label="Aquatech Vision home"><img src="assets/aquatech-vision-logo.png" alt="Aquatech Vision"></a><nav class="site-header__nav" aria-label="Primary navigation"><a href="index.html" data-i18n="navHome">${translate("navHome", "Home")}</a><a href="store.html" data-i18n="navStoreShort">${translate("navStoreShort", "Store")}</a><a href="index.html#top" data-i18n="navAbout">${translate("navAbout", "About Us")}</a><a href="index.html#services" data-i18n="navServicesShort">${translate("navServicesShort", "Services")}</a><a href="index.html#contact" data-i18n="navContact">${translate("navContact", "Contact")}</a></nav>${languageSwitch}<button class="site-header__menu" type="button" aria-expanded="false" data-i18n-aria-label="menuLabel" aria-label="Open menu"><span></span><span></span></button>`
-    : `<a class="site-header__logo" href="#top" aria-label="Aquatech Vision home"><img src="assets/aquatech-vision-logo.png" alt="Aquatech Vision"></a><nav class="site-header__nav" aria-label="Primary navigation"><a href="#top" data-i18n="navHome">${translate("navHome", "Home")}</a><a href="store.html" data-i18n="navStoreShort">${translate("navStoreShort", "Store")}</a><a href="#top" data-i18n="navAbout">${translate("navAbout", "About Us")}</a><a href="#services" data-i18n="navServicesShort">${translate("navServicesShort", "Services")}</a><a href="#contact" data-i18n="navContact">${translate("navContact", "Contact")}</a></nav>${languageSwitch}<button class="site-header__menu" type="button" aria-expanded="false" data-i18n-aria-label="menuLabel" aria-label="Open menu"><span></span><span></span></button>`;
+    ? `<a class="site-header__logo" href="${homeHref}" aria-label="Aquatech Vision home"><img src="assets/aquatech-vision-logo.png" alt="Aquatech Vision"></a><nav class="site-header__nav" aria-label="Primary navigation"><a href="${homeHref}" data-i18n="navHome">${translate("navHome", "Home")}</a><a href="${storeHref}" data-i18n="navStoreShort">${translate("navStoreShort", "Store")}</a><a href="${homeHref}#top" data-i18n="navAbout">${translate("navAbout", "About Us")}</a><a href="${homeHref}#services" data-i18n="navServicesShort">${translate("navServicesShort", "Services")}</a><a href="${homeHref}#contact" data-i18n="navContact">${translate("navContact", "Contact")}</a></nav>${languageSwitch}<button class="site-header__menu" type="button" aria-expanded="false" data-i18n-aria-label="menuLabel" aria-label="Open menu"><span></span><span></span></button>`
+    : `<a class="site-header__logo" href="#top" aria-label="Aquatech Vision home"><img src="assets/aquatech-vision-logo.png" alt="Aquatech Vision"></a><nav class="site-header__nav" aria-label="Primary navigation"><a href="#top" data-i18n="navHome">${translate("navHome", "Home")}</a><a href="${storeHref}" data-i18n="navStoreShort">${translate("navStoreShort", "Store")}</a><a href="#top" data-i18n="navAbout">${translate("navAbout", "About Us")}</a><a href="#services" data-i18n="navServicesShort">${translate("navServicesShort", "Services")}</a><a href="#contact" data-i18n="navContact">${translate("navContact", "Contact")}</a></nav>${languageSwitch}<button class="site-header__menu" type="button" aria-expanded="false" data-i18n-aria-label="menuLabel" aria-label="Open menu"><span></span><span></span></button>`;
   document.body.prepend(header);
   document.body.id = "top";
 
@@ -256,7 +273,7 @@
 
   });
   const sharedFooterLinks = isInnerPage
-    ? `<a href="index.html" data-i18n="navHome">${translate("navHome", "Home")}</a><a href="store.html" data-i18n="navStoreShort">${translate("navStoreShort", "Store")}</a><a href="index.html#top" data-i18n="navAbout">${translate("navAbout", "About Us")}</a><a href="index.html#services" data-i18n="navServicesShort">${translate("navServicesShort", "Services")}</a><a href="index.html#contact" data-i18n="navContact">${translate("navContact", "Contact")}</a>`
+    ? `<a href="${homeHref}" data-i18n="navHome">${translate("navHome", "Home")}</a><a href="${storeHref}" data-i18n="navStoreShort">${translate("navStoreShort", "Store")}</a><a href="${homeHref}#top" data-i18n="navAbout">${translate("navAbout", "About Us")}</a><a href="${homeHref}#services" data-i18n="navServicesShort">${translate("navServicesShort", "Services")}</a><a href="${homeHref}#contact" data-i18n="navContact">${translate("navContact", "Contact")}</a>`
     : `<a href="#top" data-i18n="navHome">${translate("navHome", "Home")}</a><a href="#equipment-store" data-i18n="navStoreShort">${translate("navStoreShort", "Store")}</a><a href="#top" data-i18n="navAbout">${translate("navAbout", "About Us")}</a><a href="#services" data-i18n="navServicesShort">${translate("navServicesShort", "Services")}</a><a href="#contact" data-i18n="navContact">${translate("navContact", "Contact")}</a>`;
   document.querySelectorAll("footer").forEach((footer) => {
     footer.className = "av-shared-footer";
@@ -329,7 +346,8 @@
       const query = new URLSearchParams({ category: category.category, product: product.name });
       if (product.slug) query.set("slug", product.slug);
       const stock = product.in_stock === false ? (english ? "On request" : "Na upit") : (english ? "In stock" : "Na stanju");
-      return `<a class="equipment-card" href="product.html?${query}"><span class="equipment-card__badge">${escapeHomeProduct(stock)}</span><img loading="lazy" decoding="async" src="${escapeHomeProduct(product.image)}" alt="${escapeHomeProduct(name)}"><div><small>${escapeHomeProduct(categoryLabel)}</small><h3>${escapeHomeProduct(name)}</h3><strong>${price == null ? (english ? "Price on request" : "Cijena na upit") : `${price} EUR`}</strong><i>↗</i></div></a>`;
+      const href = routeLocale && product.slug ? `/${routeLocale}/product/${encodeURIComponent(product.slug)}` : `product.html?${query}`;
+      return `<a class="equipment-card" href="${href}"><span class="equipment-card__badge">${escapeHomeProduct(stock)}</span><img loading="lazy" decoding="async" src="${escapeHomeProduct(product.image)}" alt="${escapeHomeProduct(name)}"><div><small>${escapeHomeProduct(categoryLabel)}</small><h3>${escapeHomeProduct(name)}</h3><strong>${price == null ? (english ? "Price on request" : "Cijena na upit") : `${price} EUR`}</strong><i>↗</i></div></a>`;
     }).join("");
   }
   window.addEventListener("aquatechproductschange", (event) => {

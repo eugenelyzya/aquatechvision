@@ -662,6 +662,8 @@ function detectSystemLanguage() {
 }
 
 function getCurrentLanguage() {
+  const routeLanguage = window.location.pathname.match(/^\/(me|en)(?:\/|$)/)?.[1];
+  if (routeLanguage) return routeLanguage;
   const savedLanguage = localStorage.getItem(LANGUAGE_KEY);
   return ["me", "en"].includes(savedLanguage) ? savedLanguage : DEFAULT_LANGUAGE;
 }
@@ -734,6 +736,11 @@ function applyTranslations() {
 function setLanguage(language) {
   if (!TRANSLATIONS[language]) return;
   localStorage.setItem(LANGUAGE_KEY, language);
+  const localizedRoute = window.location.pathname.match(/^\/(me|en)(\/.*)?$/);
+  if (localizedRoute && localizedRoute[1] !== language) {
+    window.location.assign(`/${language}${localizedRoute[2] || ""}${window.location.search}${window.location.hash}`);
+    return;
+  }
   applyTranslations();
 }
 

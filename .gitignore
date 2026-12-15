@@ -1,5 +1,6 @@
 supabase-config.local.js
 node_modules/
 .next/
+.next-dev/
 data/
 .env.local

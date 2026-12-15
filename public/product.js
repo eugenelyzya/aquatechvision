@@ -2,9 +2,12 @@ const productRoot = document.querySelector("#productPage");
 const params = new URLSearchParams(window.location.search);
 const categoryName = params.get("category");
 const productName = params.get("product");
-const productSlug = params.get("slug");
+const pathProductSlug = window.location.pathname.match(/^\/(?:me|en)\/product\/([^/?#]+)/)?.[1];
+const productSlug = params.get("slug") || (pathProductSlug ? decodeURIComponent(pathProductSlug) : null);
+const routeLocale = window.location.pathname.match(/^\/(me|en)(?:\/|$)/)?.[1];
+const storeHref = routeLocale ? `/${routeLocale}/store` : "store.html";
 let catalogSource = window.AquatechProducts?.getCatalog?.() || STORE_CATALOG;
-let category = catalogSource.find((item) => item.category === categoryName);
+let category = catalogSource.find((item) => item.category === categoryName || item.products.some((entry) => entry.slug === productSlug));
 let product = category?.products.find((item) => item.slug === productSlug || item.name === productName);
 
 if (!productRoot) throw new Error("Product page root was not found.");
@@ -48,7 +51,7 @@ function documentButton(item, key) {
 function renderProduct() {
   if (!category || !product || HIDDEN_PRODUCTS.has(product.name)) {
     document.title = `${window.i18n.t("productNotFound")} | Aquatech Vision`;
-    productRoot.innerHTML = `<section class="missing-product"><div><p class="eyebrow">404</p><h1>${escapeHtml(window.i18n.t("productNotFoundText"))}</h1><a class="button button-primary" href="store.html"><span>${escapeHtml(window.i18n.t("backToStore"))}</span>${icon("arrow-right")}</a></div></section>`;
+    productRoot.innerHTML = `<section class="missing-product"><div><p class="eyebrow">404</p><h1>${escapeHtml(window.i18n.t("productNotFoundText"))}</h1><a class="button button-primary" href="${storeHref}"><span>${escapeHtml(window.i18n.t("backToStore"))}</span>${icon("arrow-right")}</a></div></section>`;
     return;
   }
 
@@ -57,7 +60,7 @@ function renderProduct() {
   const categoryLabel = displayCategoryName(category);
   document.title = `${name} | Aquatech Vision`;
   productRoot.innerHTML = `
-    <nav class="product-breadcrumb" aria-label="Breadcrumb"><a href="store.html">${escapeHtml(window.i18n.t("navStore"))}</a><span>/</span><a href="store.html?category=${encodeURIComponent(category.category)}">${escapeHtml(categoryLabel)}</a><span>/</span><span aria-current="page">${escapeHtml(name)}</span></nav>
+    <nav class="product-breadcrumb" aria-label="Breadcrumb"><a href="${storeHref}">${escapeHtml(window.i18n.t("navStore"))}</a><span>/</span><a href="${storeHref}?category=${encodeURIComponent(category.category)}">${escapeHtml(categoryLabel)}</a><span>/</span><span aria-current="page">${escapeHtml(name)}</span></nav>
     <section class="product-detail">
       <div class="product-media-panel" data-reveal>
         <div class="product-media-stage"><img src="${escapeHtml(product.image)}" alt="${escapeHtml(name)}" width="700" height="600" /></div>
@@ -82,7 +85,7 @@ window.AquatechMotion?.refresh(productRoot);
 window.addEventListener("languagechange", renderProduct);
 window.addEventListener("aquatechproductschange", (event) => {
   catalogSource = event.detail.catalog;
-  category = catalogSource.find((item) => item.category === categoryName);
+  category = catalogSource.find((item) => item.category === categoryName || item.products.some((entry) => entry.slug === productSlug));
   product = category?.products.find((item) => item.slug === productSlug || item.name === productName);
   renderProduct();
 });

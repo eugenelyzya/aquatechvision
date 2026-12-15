@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { db, publicProduct, resolveCategory, type ProductRow } from "../../lib/db";
+import { db, generateProductSeo, publicProduct, resolveCategory, type ProductRow } from "../../lib/db";
 import { currentAdmin } from "../../lib/auth";
 
 export const runtime = "nodejs";
@@ -20,6 +20,7 @@ export async function POST(request: Request) {
     item.category_me = category.name_me;
     const result = db.prepare(`insert into products (${productFields.join(",")}) values (${productFields.map(() => "?").join(",")})`).run(...productFields.map((field) => item[field] ?? null));
     const row = db.prepare("select * from products where id = ?").get(result.lastInsertRowid) as ProductRow;
+    generateProductSeo(row);
     return NextResponse.json(publicProduct(row), { status: 201 });
   } catch (error) {
     const message = error instanceof Error && /unique constraint/i.test(error.message) ? "A product with this URL name already exists." : "Could not save the product.";

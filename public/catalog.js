@@ -50,6 +50,8 @@ function escapeHtml(value) {
 }
 
 function productUrl(product, category) {
+  const locale = window.location.pathname.match(/^\/(me|en)(?:\/|$)/)?.[1];
+  if (locale && product.slug) return `/${locale}/product/${encodeURIComponent(product.slug)}`;
   const query = new URLSearchParams({ category, product: product.name });
   if (product.slug) query.set("slug", product.slug);
   return `product.html?${query.toString()}`;
