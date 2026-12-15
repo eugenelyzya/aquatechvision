@@ -759,6 +759,7 @@ Object.assign(PRODUCT_TRANSLATIONS, {
 });
 
 function productMetaName(product, language) {
+  if (language === "en" && product.name_en) return product.name_en;
   return PRODUCT_TRANSLATIONS[product.name]?.[language] || product.name;
 }
 

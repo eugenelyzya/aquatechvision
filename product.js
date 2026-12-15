@@ -2,7 +2,9 @@ const productRoot = document.querySelector("#productPage");
 const params = new URLSearchParams(window.location.search);
 const categoryName = params.get("category");
 const productName = params.get("product");
-const category = STORE_CATALOG.find((item) => item.category === categoryName);
+const catalogSource = window.AquatechProducts?.getCatalog?.() || STORE_CATALOG;
+const catalogLoadedFromDatabase = catalogSource !== STORE_CATALOG;
+const category = catalogSource.find((item) => item.category === categoryName);
 const product = category?.products.find((item) => item.name === productName);
 
 if (!productRoot) throw new Error("Product page root was not found.");
@@ -59,7 +61,7 @@ function renderProduct() {
         <p class="eyebrow">${escapeHtml(categoryLabel)}</p>
         <h1>${escapeHtml(name)}</h1>
         <div class="product-price">${escapeHtml(formatPrice(product))}</div>
-        <p class="stock-status">${escapeHtml(window.i18n.t("stock"))}</p>
+        <p class="stock-status">${escapeHtml(product.in_stock === false ? window.i18n.t("consultLabel") : window.i18n.t("stock"))}</p>
         <p class="product-description">${escapeHtml(description)}</p>
         <div class="product-order-box">
           <p>${escapeHtml(window.i18n.t("orderHelp"))}</p>
@@ -72,4 +74,7 @@ window.AquatechMotion?.refresh(productRoot);
 }
 
 window.addEventListener("languagechange", renderProduct);
+window.addEventListener("aquatechproductschange", () => {
+  if (!catalogLoadedFromDatabase) window.location.reload();
+});
 renderProduct();

@@ -299,6 +299,23 @@
     }
   }
 
+  // The home-page selection follows the same product database as the store.
+  // When the database is configured, only items marked "featured" are shown.
+  window.addEventListener("aquatechproductschange", (event) => {
+    if (isCatalogPage) return;
+    const productGrid = document.querySelector(".equipment-preview__grid");
+    const allProducts = event.detail.catalog.flatMap((category) => category.products.map((product) => ({ product, category: category.category })));
+    const picks = allProducts.filter(({ product }) => product.featured);
+    const selected = (picks.length ? picks : allProducts).slice(0, 16);
+    if (!productGrid || !selected.length) return;
+    productGrid.innerHTML = selected.map(({ product, category }) => {
+      const price = typeof productMetaPrice === "function" ? productMetaPrice(product) : product.price;
+      const query = new URLSearchParams({ category, product: product.name });
+      const stock = product.in_stock === false ? "On request" : "In stock";
+      return `<a class="equipment-card" href="product.html?${query}"><span class="equipment-card__badge">${stock}</span><img loading="lazy" decoding="async" src="${product.image}" alt="${product.name}"><div><small>${category}</small><h3>${product.name}</h3><strong>${price == null ? "Price on request" : `${price} EUR`}</strong><i>↗</i></div></a>`;
+    }).join("");
+  });
+
   document.querySelectorAll('[data-av-name="Newsletter"]').forEach((element) => element.remove());
   document.querySelectorAll('[data-av-name="Quick Links"]').forEach((element) => {
     element.innerHTML = '<p class="av-footer-title">Quick Links</p><nav class="av-footer-quicklinks"><a href="#top">Home</a><a href="#equipment-store">Equipment Store</a><a href="#top">About Us</a><a href="#services">Services</a><a href="#contact">Contact</a></nav>';

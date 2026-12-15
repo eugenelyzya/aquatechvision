@@ -14,7 +14,9 @@ const sortOptions = customSort?.querySelectorAll("[data-sort-value]") || [];
 const STORE_CATEGORY_ORDER = ["Pumps"];
 const ALL_CATEGORY = "all";
 
-const orderedCatalog = [...STORE_CATALOG].sort((first, second) => {
+const catalogSource = window.AquatechProducts?.getCatalog?.() || STORE_CATALOG;
+const catalogLoadedFromDatabase = catalogSource !== STORE_CATALOG;
+const orderedCatalog = [...catalogSource].sort((first, second) => {
   const rank = (category) => {
     const index = STORE_CATEGORY_ORDER.indexOf(category);
     return index === -1 ? STORE_CATEGORY_ORDER.length : index;
@@ -167,6 +169,7 @@ function renderProducts() {
     const name = productName(product);
     const label = window.i18n.categoryLabel(category.category);
     const hasPrice = productMetaPrice(product) != null;
+    const inStock = product.in_stock !== false;
     const image = productThumb(product);
     const fallback = image === product.image ? "" : ` data-fallback-src="${escapeHtml(product.image)}"`;
     const srcset = image === product.image ? "" : ` srcset="${escapeHtml(image)} 420w" sizes="(max-width: 640px) 150px, (max-width: 980px) 45vw, (max-width: 1240px) 30vw, 22vw"`;
@@ -177,7 +180,7 @@ function renderProducts() {
         <a href="${productUrl(product, category.category)}" aria-label="${escapeHtml(name)}">
           <div class="store-card-media">
             <span class="card-number">${String(index + 1).padStart(2, "0")}</span>
-            <span class="stock-pill ${hasPrice ? "" : "is-request"}">${escapeHtml(window.i18n.t(hasPrice ? "inStockBadge" : "consultLabel"))}</span>
+            <span class="stock-pill ${inStock ? "" : "is-request"}">${escapeHtml(window.i18n.t(inStock ? "inStockBadge" : "consultLabel"))}</span>
             <img src="${escapeHtml(image)}"${srcset}${fallback} alt="${escapeHtml(name)}" loading="${loading}"${priority} decoding="async" width="420" height="360" />
           </div>
           <div class="store-card-content">
@@ -276,4 +279,7 @@ viewButtons.forEach((button) => button.addEventListener("click", () => {
 }));
 
 window.addEventListener("languagechange", renderStore);
+window.addEventListener("aquatechproductschange", () => {
+  if (!catalogLoadedFromDatabase) window.location.reload();
+});
 renderStore();
