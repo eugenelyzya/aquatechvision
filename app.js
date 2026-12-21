@@ -440,7 +440,6 @@
       ['[data-av-name="How It Works"] [data-av-name="Section Header"]', 0],
       ['[data-av-name="How It Works"] [data-av-name="Step 1"], [data-av-name="How It Works"] [data-av-name="Step 2"]', 110],
       ['#services [data-av-name="Section Header"]', 0],
-      ['#services [data-av-name="Service Card"]', 95],
       ['section[data-av-name="Client Reviews"] [data-av-name="Section Header"], section[data-av-name="Client Reviews"] [data-av-name="Testimonials"]', 100],
       ['section[data-av-name="FAQ"] [data-av-name="Section Header"], section[data-av-name="FAQ"] .av-faq-item', 75],
       ['section[data-av-name="Latest Articles"] [data-av-name="Section Header"], section[data-av-name="Latest Articles"] [data-av-name="Blog Card"]', 85],
