@@ -16,12 +16,12 @@ function normalizeProductInput(item: Record<string, unknown>) {
   return normalized;
 }
 
-export async function GET(_: Request, { params }: { params: { id: string } }) {
-  const row = db.prepare("select * from products where id = ? or slug = ?").get(params.id, params.id) as ProductRow | undefined;
+export async function GET(_: Request, { params }: { params: Promise<{ id: string }> }) {
+  const row = db.prepare("select * from products where id = ? or slug = ?").get((await params).id, (await params).id) as ProductRow | undefined;
   return row ? NextResponse.json(publicProduct(row)) : NextResponse.json({ error: "Not found" }, { status: 404 });
 }
 
-export async function PATCH(request: Request, { params }: { params: { id: string } }) {
+export async function PATCH(request: Request, { params }: { params: Promise<{ id: string }> }) {
   if (!await currentAdmin()) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   try {
     const item = normalizeProductInput(await request.json());
@@ -32,8 +32,8 @@ export async function PATCH(request: Request, { params }: { params: { id: string
     }
     const updates = [...productFields.filter((field) => field in item), ...("category_me" in item ? ["category_me"] : [])];
     if (!updates.length) return NextResponse.json({ error: "Nothing to update" }, { status: 400 });
-    db.prepare(`update products set ${updates.map((field) => `${field} = ?`).join(", ")}, updated_at = current_timestamp where id = ?`).run(...updates.map((field) => item[field]), params.id);
-    const row = db.prepare("select * from products where id = ?").get(params.id) as ProductRow | undefined;
+    db.prepare(`update products set ${updates.map((field) => `${field} = ?`).join(", ")}, updated_at = current_timestamp where id = ?`).run(...updates.map((field) => item[field]), (await params).id);
+    const row = db.prepare("select * from products where id = ?").get((await params).id) as ProductRow | undefined;
     if (row) generateProductSeo(row);
     return row ? NextResponse.json(publicProduct(row)) : NextResponse.json({ error: "Not found" }, { status: 404 });
   } catch {
@@ -41,9 +41,9 @@ export async function PATCH(request: Request, { params }: { params: { id: string
   }
 }
 
-export async function DELETE(_: Request, { params }: { params: { id: string } }) {
+export async function DELETE(_: Request, { params }: { params: Promise<{ id: string }> }) {
   if (!await currentAdmin()) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-  db.prepare("delete from products where id = ?").run(params.id);
-  db.prepare("delete from seo_metadata where entity_type = 'product' and entity_id = ?").run(params.id);
+  db.prepare("delete from products where id = ?").run((await params).id);
+  db.prepare("delete from seo_metadata where entity_type = 'product' and entity_id = ?").run((await params).id);
   return new NextResponse(null, { status: 204 });
 }

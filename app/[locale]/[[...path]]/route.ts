@@ -13,10 +13,10 @@ const articles: Record<string, string> = {
   "spring-pool-opening-checklist": "spring-pool-opening-checklist.html"
 };
 
-export async function GET(_: Request, { params }: { params: { locale: string; path?: string[] } }) {
-  if (params.locale !== "me" && params.locale !== "en") return new Response("Not found", { status: 404 });
-  const locale = params.locale as SiteLocale;
-  const path = params.path || [];
+export async function GET(_: Request, { params }: { params: Promise<{ locale: string; path?: string[] }> }) {
+  if ((await params).locale !== "me" && (await params).locale !== "en") return new Response("Not found", { status: 404 });
+  const locale = (await params).locale as SiteLocale;
+  const path = (await params).path || [];
   if (!path.length) return localizedLegacyPage("index.html", homeSeo(locale));
   if (path.length === 1 && path[0] === "store") {
     const seo = { ...storeSeo(locale), bootstrap: `window.__AQUATECH_SERVER_PRODUCTS=${catalogBootstrap()};` };
