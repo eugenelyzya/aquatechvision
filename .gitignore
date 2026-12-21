@@ -14,3 +14,4 @@ public/uploads/
 *.db
 *.db-wal
 *.db-shm
+next-env.d.ts
