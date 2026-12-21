@@ -1,0 +1,42 @@
+name: Production
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: aquavision-production
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      NEXT_TELEMETRY_DISABLED: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npm run build
+      - run: bash -n ops/deploy.sh
+  deploy:
+    if: github.ref == 'refs/heads/master'
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Publish verified master revision
+        env:
+          KEY: ${{ secrets.ATV_PRODUCTION_KEY }}
+        run: |
+          umask 077
+          trap 'rm -f "$RUNNER_TEMP/atv-key"' EXIT
+          printf '%s\n' "$KEY" > "$RUNNER_TEMP/atv-key"
+          unset KEY
+          echo '179.198.204.80 ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAINkPXtMyw2gf1nB9y0PDYLPh8o7EKlvvO0N2mgBnHvjt' > "$RUNNER_TEMP/atv-host"
+          ssh -T -o BatchMode=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile="$RUNNER_TEMP/atv-host" -o ConnectTimeout=20 -i "$RUNNER_TEMP/atv-key" root@179.198.204.80 "$GITHUB_SHA"
