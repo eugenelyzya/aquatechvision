@@ -29,7 +29,7 @@ const catalogEntries = orderedCatalog.flatMap((category) => category.products
   .map((product) => ({ product, category })));
 
 const params = new URLSearchParams(window.location.search);
-const requestedCategory = params.get("category");
+const requestedCategory = window.__AQUATECH_CATEGORY || params.get("category");
 let activeCategory = requestedCategory === ALL_CATEGORY || orderedCatalog.some((item) => item.category === requestedCategory)
   ? requestedCategory
   : orderedCatalog[0]?.category;

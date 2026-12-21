@@ -5,6 +5,17 @@ import { currentAdmin } from "../../lib/auth";
 export const runtime = "nodejs";
 const productFields = ["slug", "name_me", "name_en", "description_me", "description_en", "category", "category_me", "price", "currency", "in_stock", "image_url", "technical_data_sheet_url", "technical_notice_url", "product_parts_url", "featured"] as const;
 
+function normalizeProductInput(item: Record<string, unknown>) {
+  const normalized = { ...item };
+  if ("in_stock" in normalized) normalized.in_stock = normalized.in_stock ? 1 : 0;
+  if ("featured" in normalized) normalized.featured = normalized.featured ? 1 : 0;
+  if ("price" in normalized) normalized.price = normalized.price === "" || normalized.price == null ? null : Number(normalized.price);
+  for (const field of ["slug", "name_me", "name_en", "description_me", "description_en", "category", "currency", "image_url", "technical_data_sheet_url", "technical_notice_url", "product_parts_url"] as const) {
+    if (typeof normalized[field] === "string") normalized[field] = normalized[field].trim();
+  }
+  return normalized;
+}
+
 export async function GET() {
   const rows = db.prepare("select * from products order by featured desc, created_at desc").all() as ProductRow[];
   return NextResponse.json(rows.map(publicProduct));
@@ -13,7 +24,7 @@ export async function GET() {
 export async function POST(request: Request) {
   if (!await currentAdmin()) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   try {
-    const item = await request.json();
+    const item = normalizeProductInput(await request.json());
     if (!item.slug || !item.name_me || !item.category || !item.image_url) return NextResponse.json({ error: "Fill in all required fields." }, { status: 400 });
     const category = resolveCategory(item.category);
     item.category = category.name_en;

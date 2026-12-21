@@ -80,7 +80,9 @@ export function generateProductSeo(row: ProductRow) {
   const categoryMe = row.category_me || row.category;
   const descriptionMe = truncateSeo(row.description_me || `${row.name_me} — oprema za bazene kompanije Aquatech Vision u Ulcinju, Crna Gora.`);
   const descriptionEn = truncateSeo(row.description_en || row.description_me || `${nameEn} — professional pool equipment from Aquatech Vision in Ulcinj, Montenegro.`);
-  const schema = { "@context": "https://schema.org", "@type": "Product", name: nameEn, description: descriptionEn, image: row.image_url, sku: row.slug, category: row.category, brand: { "@type": "Brand", name: "Aquatech Vision" }, offers: { "@type": "Offer", priceCurrency: row.currency || "EUR", availability: row.in_stock ? "https://schema.org/InStock" : "https://schema.org/OutOfStock", price: row.price ?? undefined } };
+  const productUrl = `${(process.env.SITE_URL || process.env.NEXT_PUBLIC_SITE_URL || "https://aquatechvision.com").replace(/\/$/, "")}/me/product/${encodeURIComponent(row.slug)}`;
+  const offers = row.price == null ? undefined : { "@type": "Offer", url: productUrl, price: row.price, priceCurrency: row.currency || "EUR", availability: row.in_stock ? "https://schema.org/InStock" : "https://schema.org/OutOfStock", itemCondition: "https://schema.org/NewCondition" };
+  const schema = { "@context": "https://schema.org", "@type": "Product", name: nameEn, description: descriptionEn, image: row.image_url.startsWith("http") ? row.image_url : `${(process.env.SITE_URL || process.env.NEXT_PUBLIC_SITE_URL || "https://aquatechvision.com").replace(/\/$/, "")}/${row.image_url.replace(/^\//, "")}`, sku: row.slug, category: row.category, url: productUrl, brand: { "@type": "Brand", name: "Aquatech Vision" }, ...(offers ? { offers } : {}) };
   seoUpsert.run("product", row.id, `${row.name_me} | Oprema za bazene | Aquatech Vision`, `${nameEn} | Pool equipment | Aquatech Vision`, `${descriptionMe} ${categoryMe}.`, `${descriptionEn} ${row.category}.`, `/product/${row.slug}`, JSON.stringify(schema));
 }
 

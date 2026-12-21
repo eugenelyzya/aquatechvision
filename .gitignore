@@ -4,3 +4,13 @@ node_modules/
 .next-dev/
 data/
 .env.local
+*.tsbuildinfo
+public/uploads/
+.env
+.env.*
+!.env.example
+*.ppk
+*.pem
+*.db
+*.db-wal
+*.db-shm

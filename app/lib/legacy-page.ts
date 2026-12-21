@@ -12,9 +12,9 @@ export async function legacyPage(file: string) {
   });
 }
 
-export async function localizedLegacyPage(file: string, page: SeoPage) {
+export async function localizedLegacyPage(file: string, page: SeoPage, transform?: (html: string) => string) {
   const source = await readFile(path.join(process.cwd(), "public", file), "utf8");
-  return new Response(injectSeo(source, page), {
+  return new Response(injectSeo(transform ? transform(source) : source, page), {
     headers: {
       "content-type": "text/html; charset=utf-8",
       // SEO pages include current catalogue data and must not serve an old

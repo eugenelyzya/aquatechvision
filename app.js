@@ -207,6 +207,13 @@
     if (heroTitle) heroTitle.textContent = "Welcome to Aquatech Vision";
 
     hero.querySelectorAll('[data-av-component-type="RichTextContainer"]').forEach((container) => {
+      if (!/equipment\s*[·•]\s*maintenance\s*[·•]\s*building/i.test(container.textContent)) return;
+      container.classList.add("hero-service-label");
+      const text = container.querySelector("p");
+      if (text) text.innerHTML = "<span>Equipment</span><i>·</i><span>Maintenance</span><i>·</i><span>Building</span>";
+    });
+
+    hero.querySelectorAll('[data-av-component-type="RichTextContainer"]').forEach((container) => {
       if (container.textContent.includes("Firma AQUATECH VISION DOO Iz Ulcinja")) container.style.display = "none";
     });
 
