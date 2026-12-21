@@ -1,4 +1,13 @@
 (() => {
+  const brandTitle = "Aquatech Vision";
+  const unbrandedTitle = document.title
+    .replace(/^Aquatech\s+Vision\s*[|–—-]\s*/i, "")
+    .replace(/\s*[|–—-]\s*Aquatech\s+Vision$/i, "")
+    .trim();
+  document.title = unbrandedTitle && unbrandedTitle.toLowerCase() !== brandTitle.toLowerCase()
+    ? `${brandTitle} | ${unbrandedTitle}`
+    : brandTitle;
+
   const routeLocale = window.location.pathname.match(/^\/(me|en)(?:\/|$)/)?.[1];
   const localizedHref = (path = "/") => {
     if (!routeLocale) return path === "/" ? "index.html" : path === "/store" ? "store.html" : path;
@@ -46,7 +55,7 @@
   });
 
   const serviceImages = {
-    "Equipment Sales": ["assets/services/equipment-sales.png", "Pool equipment consultation"],
+    "Equipment Sales": ["assets/services/equipment-sales.jpg", "Pool equipment consultation"],
     "Equipment Installation": ["assets/services/equipment-installation.png", "Pool equipment installation"],
     "Pool Maintenance": ["assets/services/pool-maintenance.jpeg", "Pool maintenance technician"],
     "Pool Design & Construction": ["assets/services/pool-design-construction.jpeg", "Pool design and construction"],

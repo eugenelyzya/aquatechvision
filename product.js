@@ -50,7 +50,7 @@ function documentButton(item, key) {
 
 function renderProduct() {
   if (!category || !product || HIDDEN_PRODUCTS.has(product.name)) {
-    document.title = `${window.i18n.t("productNotFound")} | Aquatech Vision`;
+    document.title = `Aquatech Vision | ${window.i18n.t("productNotFound")}`;
     productRoot.innerHTML = `<section class="missing-product"><div><p class="eyebrow">404</p><h1>${escapeHtml(window.i18n.t("productNotFoundText"))}</h1><a class="button button-primary" href="${storeHref}"><span>${escapeHtml(window.i18n.t("backToStore"))}</span>${icon("arrow-right")}</a></div></section>`;
     return;
   }
@@ -58,7 +58,7 @@ function renderProduct() {
   const name = displayProductName(product);
   const description = displayProductDescription(product);
   const categoryLabel = displayCategoryName(category);
-  document.title = `${name} | Aquatech Vision`;
+  document.title = `Aquatech Vision | ${name}`;
   productRoot.innerHTML = `
     <nav class="product-breadcrumb" aria-label="Breadcrumb"><a href="${storeHref}">${escapeHtml(window.i18n.t("navStore"))}</a><span>/</span><a href="${storeHref}?category=${encodeURIComponent(category.category)}">${escapeHtml(categoryLabel)}</a><span>/</span><span aria-current="page">${escapeHtml(name)}</span></nav>
     <section class="product-detail">
