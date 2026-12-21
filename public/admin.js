@@ -36,6 +36,7 @@
   $("#closeForm").onclick = () => { $("#productFormPanel").hidden = true; $("#productFormPanel").classList.remove("is-floating"); };
   $("#productSearch").addEventListener("input", (event) => { productSearch = event.target.value; renderProducts(); });
   $("#productRows").onclick = (event) => { const editId = event.target.closest("[data-edit]")?.dataset.edit; const deleteId = event.target.closest("[data-delete]")?.dataset.delete; if (editId) open(products.find((product) => String(product.id) === editId)); if (deleteId) removeProduct(deleteId); };
+  $("#imageFile").addEventListener("change", () => { const file = $("#imageFile").files[0]; const preview = $("#imagePreview"); if (!file) { preview.hidden = true; preview.removeAttribute("src"); return; } preview.src = URL.createObjectURL(file); preview.hidden = false; });
   $("#productForm").addEventListener("submit", async (event) => {
     event.preventDefault(); const id = $("#productId").value;
     const existingProduct = products.find((product) => String(product.id) === String(id));
