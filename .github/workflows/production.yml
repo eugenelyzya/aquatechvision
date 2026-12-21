@@ -39,4 +39,14 @@ jobs:
           printf '%s\n' "$KEY" > "$RUNNER_TEMP/atv-key"
           unset KEY
           echo '179.198.204.80 ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAINkPXtMyw2gf1nB9y0PDYLPh8o7EKlvvO0N2mgBnHvjt' > "$RUNNER_TEMP/atv-host"
-          ssh -T -o BatchMode=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile="$RUNNER_TEMP/atv-host" -o ConnectTimeout=20 -i "$RUNNER_TEMP/atv-key" root@179.198.204.80 "$GITHUB_SHA"
+          rc=0
+          ssh -T -o BatchMode=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile="$RUNNER_TEMP/atv-host" -o ConnectTimeout=20 -i "$RUNNER_TEMP/atv-key" root@179.198.204.80 "$GITHUB_SHA" || rc=$?
+          if [[ $rc != 0 && $rc != 255 ]]; then exit "$rc"; fi
+          for attempt in {1..60}; do
+            if [[ $(curl -4fsS --max-time 8 "https://aquatechvision.com/atv-version.txt?run=$GITHUB_RUN_ID") == "$GITHUB_SHA" ]]; then
+              curl -4fsS https://aquatechvision.com/api/products -o /dev/null
+              exit 0
+            fi
+            sleep 10
+          done
+          exit 1

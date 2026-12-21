@@ -32,6 +32,10 @@ healthy() {
   return 1
 }
 check_master
+if [[ $previous == "$base/releases/$sha."* ]]; then
+  healthy
+  exit 0
+fi
 release=$(mktemp -d "$base/releases/$sha.XXXXXX")
 chown aquavision:aquavision "$release"
 activated=0
@@ -57,6 +61,7 @@ systemd-run --quiet --wait --pipe --collect --uid=aquavision \
     git clone -q --depth 1 --branch master "$1" .
     test "$(git rev-parse HEAD)" = "$2"
     test ! -e public/uploads && test ! -L public/uploads
+    echo "$2" > public/atv-version.txt
     npm ci --no-fund
     DATABASE_PATH=/tmp/build.db npm run build
     ln -s /srv/atv/shared/uploads public/uploads
@@ -70,6 +75,7 @@ backup=/var/backups/aquavision
 activated=1
 switch_to "$release"
 healthy
+[[ $(curl -fsS --max-time 8 http://127.0.0.1:3000/atv-version.txt) == "$sha" ]]
 activated=0
 echo "Published $sha"
 # Retain this and the two preceding successful builds.
